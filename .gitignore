@@ -78,8 +78,11 @@
 !devices/wiis/.scripts/wii.sh
 !devices/wiis/*/seed.yml
 !devices/wiis/recipe.yml
+!devices/wiis/.saves/**
 !devices/wiis/*/recipe.yml
 !devices/wiis/*/rvloader-defaults/
+!devices/wiis/*/brawl-settings/
+!devices/wiis/*/brawl-settings/*
 !devices/wiis/*/rvloader-defaults/*
 
 !domains/

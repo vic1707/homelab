@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+	<name>Super Smash REX</name>
+	<version>0½</version>
+	<release_date>20260422000000</release_date>
+	<coder>REX Development Team</coder>
+	<short_description>REX USB Loader</short_description>
+	<long_description>Super Smash REX is the spiritual successor to PMEX REMIX, reviving and expanding upon the legacy of the project. We’re a mod that builds on Project+, delivering new characters, fresh features, and the Ultimate Experience fans deserve—bringing dream fighters to life that may never make it into official Smash.
+
+This is a passion project by fans, for fans—unaffiliated with Nintendo—celebrating how far Brawl modding has come. Whether you play on Wii or Dolphin, our goal is simple: create a fun, over-the-top game for everyone. Casual or competitive, play with friends or rivals—Super Smash REX is all about hype matches, wild moments, and unforgettable battles.
+</long_description>
+<ahb_access/>
+<arguments>
+<arg>RSBE01</arg>
+<arg>intro = 0</arg>
+<arg>device = usb</arg>
+<arg>partition = auto</arg>
+<arg>ios = 249</arg>
+<!-- was `system` -->
+<arg>video = game</arg>
+<!-- was `all` -->
+<arg>video_patch = 0</arg>
+<arg>ocarina = 1</arg>
+<arg>hooktype = axframe</arg>
+<arg>gamercard_key = 0</arg>
+</arguments>
+</app>

@@ -9,7 +9,7 @@
 			"description": "Annotated device versions, GitHub asset tags and versioned download URLs",
 			"managerFilePatterns": ["devices/**/*.{env,sh,toml,yaml,yml}"],
 			"matchStrings": [
-				"(?m)^[ \\t]*# renovate: datasource=(?<datasource>[\\w.-]+) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?(?: depType=(?<depType>\\S+))?(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>[^\\r\\n]+?))?[ \\t]*\\r?\\n[ \\t]*(?:-[ \\t]+)?(?:github: \\{ repo: [^,\\r\\n]+, tag: |url: https://(?:raw\\.githubusercontent\\.com/[^/\\s]+/[^/\\s]+/|www\\.gametdb\\.com/download\\.php\\?FTP=GameTDB-wii_cover-[A-Z]{2}-)|[\\w-]+[ \\t]*[:=][ \\t]*)[\"']?(?<currentValue>[\\w.+-]+?)(?:[\"',/# \\t]|\\.zip|\\r?$)[^\\r\\n]*"
+				"(?m)^[ \\t]*# renovate: datasource=(?<datasource>[\\w.-]+) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?(?: depType=(?<depType>\\S+))?(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>[^\\r\\n]+?))?[ \\t]*\\r?\\n[ \\t]*(?:-[ \\t]+)?(?:github: (?:&[\\w-]+ )?\\{ repo: [^,\\r\\n]+, tag: |url: https://(?:raw\\.githubusercontent\\.com/[^/\\s]+/[^/\\s]+/|www\\.gametdb\\.com/download\\.php\\?FTP=GameTDB-wii_cover(?:3D)?-[A-Z]{2}-)|[\\w-]+[ \\t]*[:=][ \\t]*)[\"']?(?<currentValue>[\\w.+-]+?)(?:[\"',/# \\t]|\\.zip|\\r?$)[^\\r\\n]*"
 			]
 		},
 		{
@@ -21,6 +21,14 @@
 			],
 			"packageNameTemplate": "https://github.com/{{{packageName}}}",
 			"datasourceTemplate": "git-refs"
+		},
+		{
+			"customType": "regex",
+			"description": "Versions annotated in the comment itself, for downloads whose URL holds no version (digest= flags any change)",
+			"managerFilePatterns": ["devices/wiis/*/recipe.yml"],
+			"matchStrings": [
+				"(?m)^[ \\t]*# renovate: datasource=(?<datasource>[\\w.-]+) depName=(?<depName>\\S+) version=(?<currentValue>\\S+)(?: digest=(?<currentDigest>\\S+))?[ \\t]*$"
+			]
 		}
 	],
 	"customDatasources": {
@@ -60,14 +68,14 @@
 			"defaultRegistryUrlTemplate": "https://www.gametdb.com/Wii/Downloads",
 			"format": "plain",
 			"transformTemplates": [
-				"{\"releases\":[$distinct($match($join(releases.version, '\\n'), /GameTDB-wii_cover-{{{packageName}}}-(\\d{4}-\\d{2}-\\d{2})\\.zip/).groups[0]).{\"version\": $}]}"
+				"{\"releases\":[$distinct($match($join(releases.version, '\\n'), /GameTDB-wii_{{{packageName}}}-(\\d{4}-\\d{2}-\\d{2})\\.zip/).groups[0]).{\"version\": $}]}"
 			]
 		},
-		"retro-rewind": {
-			"defaultRegistryUrlTemplate": "https://update.rwfc.net/RetroRewind/RetroRewindVersion.txt",
+		"mkwiiki": {
+			"defaultRegistryUrlTemplate": "https://mkwiiki.org/wiki/{{packageName}}",
 			"format": "plain",
 			"transformTemplates": [
-				"{\"releases\":[$distinct($match($join(releases.version, '\\n'), /(\\d+\\.\\d+\\.\\d+)\\s+https/).groups[0]).{\"version\": $}]}"
+				"{\"releases\":[$match($join(releases.version, '\\n'), /<th>\\s*Version:\\s*<\\/th>\\s*<td>\\s*(v?\\d+\\.\\d+(\\.\\d+)?)\\s*<\\/td>/).{\"version\":groups[0]}]}"
 			]
 		},
 		"newer-smbw": {
@@ -89,6 +97,13 @@
 			"format": "plain",
 			"transformTemplates": [
 				"{\"releases\":[$distinct($match($join(releases.version, '\\n'), /{{{packageName}}}-v(\\d+\\.\\d+\\.\\d+)-ota\\.bin/).groups[0]).{\"version\": \"v\" & $}]}"
+			]
+		},
+		"rexbuild": {
+			"defaultRegistryUrlTemplate": "https://www.rexbuild.site/pages/downloads.html",
+			"format": "plain",
+			"transformTemplates": [
+				"{\"releases\": [{\"version\": \"1\", \"digest\": $decodeUrlComponent($match($join(releases.version, '\\n'), /REX_Release_([^\"\\/]+?)_-_Wii\\.rar/).groups[0])}]}"
 			]
 		}
 	},
@@ -135,6 +150,14 @@
 			"versioning": "regex:^(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})$",
 			"groupName": "Wii GameTDB cover packs",
 			"separateMajorMinor": false
+		},
+		{
+			"description": "Super Smash REX's Wii release: its version is a constant 1, its name in the download link (0½_Hotfix_1) is the digest, so any new name opens a PR",
+			"matchDatasources": ["custom.rexbuild"],
+			"versioning": "regex:^(?<major>\\d+)$",
+			"prBodyNotes": [
+				"Super Smash REX's Wii build is on MediaFire: open https://www.rexbuild.site/downloads in a browser, follow the Wii link to its direct download (the `downloadNNNN.mediafire.com` URL, whose key expires), and update the recipe's REX `url` and `sha256`."
+			]
 		}
 	]
 }
