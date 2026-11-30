@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <launcher>
+        <config>
+            <global>
+                <!-- was `auto` -->
+                <loadMethod>usb</loadMethod>
+                <!-- was `false` -->
+                <autoBoot>true</autoBoot>
+                <useGCPads>true</useGCPads>
+                <useWiiPads>true</useWiiPads>
+                <!-- was `true` -->
+                <useNetwork>false</useNetwork>
+                <useSoundEffects>true</useSoundEffects>
+                <useMusic>true</useMusic>
+                <debugToFile>false</debugToFile>
+            </global>
+            <wii/>
+            <dolphin>
+                <!-- Use of Audio on Dolphin requires LLE -->
+                <useSoundEffects>false</useSoundEffects>
+                <useMusic>false</useMusic>
+            </dolphin>
+        </config>
+    </launcher>
+</root>
