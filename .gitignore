@@ -74,8 +74,7 @@
 !devices/wiis/.sops.yml
 !devices/wiis/build.sh
 !devices/wiis/mods.toml
-!devices/wiis/.scripts/gc.sh
-!devices/wiis/.scripts/wii.sh
+!devices/wiis/.scripts/*.sh
 !devices/wiis/*/seed.yml
 !devices/wiis/recipe.yml
 !devices/wiis/.saves/**
