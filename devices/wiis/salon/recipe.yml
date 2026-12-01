@@ -94,7 +94,7 @@ nand:
         background_music: no_sfx_and_background_music
 
 sd:
-    bootmii: { video: ntsc, autoboot: sysmenu, boot_delay: 3 }
+    bootmii: { video: pal60, autoboot: sysmenu, boot_delay: 3 }
     bundles:
         - url: https://wii.hacks.guide/assets/files/bootmii_sd_files.zip
           sha256: 02973f1403f4de00c5f615eaa99ccc9e032476b378f1a18f62d64a056628e9e0
@@ -127,12 +127,8 @@ usb:
     apps:
         cleanrip:
             # renovate: datasource=github-releases depName=emukidid/cleanrip
-            # github: { repo: emukidid/cleanrip, tag: "2.4", asset: CleanRip-v2.4.zip }
-            # sha256: 95e02c5e5d4c06334853d0f46a412634059c083fe73a5a35e48f5b2de82db8a5
-            ### Allows dumps into subfolders
-            # renovate: datasource=github-releases depName=vic1707/cleanrip depType=prerelease versioning=loose
-            github: { repo: vic1707/cleanrip, tag: 2.5-unofficial.1, asset: CleanRip-v2.5-unofficial.1.zip }
-            sha256: ee8fb06217d8aa3c845d1ef6cf06760b2033f33d8ecd7cef19e2acdf22a4e883
+            github: { repo: emukidid/cleanrip, tag: "2.4.1", asset: CleanRip-v2.4.1.zip }
+            sha256: 0a680f02f14faa75b995bbcd0850bbde411f10e56d787433b8bef28bf405b00f
         # No releases: loose files pinned to a commit.
         nintendont:
             files:
