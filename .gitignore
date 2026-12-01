@@ -1,5 +1,7 @@
 *
 
+!.gitattributes
+
 !.config/
 !.config/.ansible-lint.yml
 !.config/.shellcheckrc
