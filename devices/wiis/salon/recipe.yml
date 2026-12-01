@@ -9,8 +9,6 @@ nand:
             passphrase:
                 text: ENC[AES256_GCM,data:mHWbz86r2yjrrkzFN2RNjn3adykeTJmen1uE8tJv717qEibkiRpqmc/kjRuhmcsGAqg=,iv:UCdkQUuvuSCRwnpKgoi9ChOXeWGehWp4azEN/K2czJI=,tag:ixzGrSP5WuIBnnrMaXfeHw==,type:str]
 
-    wiimotes: keep
-
     remove:
         - forecast-channel
         - news-channel
