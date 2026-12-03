@@ -129,6 +129,10 @@
 			"groupName": "Hydra firmware"
 		},
 		{
+			"matchDatasources": ["custom.smlight-slzb-os"],
+			"groupName": "SLZB firmware"
+		},
+		{
 			"matchFileNames": ["devices/tv/settings.yml"],
 			"groupName": "TV APKs",
 			"separateMajorMinor": false
