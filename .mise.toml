@@ -22,7 +22,7 @@ envsubst = "1.4.3"
 grype = "0.122.1"
 jq = "1.8.2"
 "pypi:goopdl" = { version = "2.0.4", uvx = true }
-python = "3.14.10"
+python = "3.15.2"
 rg = "16.0.0"
 shellcheck = "0.12.0"
 shfmt = "3.15.0"
