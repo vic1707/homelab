@@ -81,7 +81,12 @@ sd:
         - url: https://wii.hacks.guide/assets/files/bootmii_sd_files.zip
           sha256: 02973f1403f4de00c5f615eaa99ccc9e032476b378f1a18f62d64a056628e9e0
           unpack: /
-        # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-3D-covers-FR packageName=cover3D-FR
-        - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover3D-FR-2026-11-25.zip
-          sha256: e9810ce7cd85e71e6cea6db39b52c84eda28f8b3aa01ec6addf9496fd0f035ed
-          extract: { "wii/cover3D/FR/**": /apps/usbloader_gx/images/ }
+        # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-FR packageName=cover-FR
+        - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-FR-2026-12-02.zip
+          sha256: 0e2e29dabc468d8d82f9763caf078421b210bdb8f7b5dd8a8c615d1b8e616bc0
+          extract:
+              wii/cover/FR/**: /apps/usbloader_gx/images/
+        # PAL GC Zelda MasterQuest
+        - url: https://art.gametdb.com/wii/cover/EN/D43P01.png
+          sha256: 1ede459abe06dcd97aa9b955245f1e385770d0cc46023f4fb43ee4902fbd0746
+          to: /rvloader/covers/D43P01.png
