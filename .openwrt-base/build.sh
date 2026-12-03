@@ -102,7 +102,7 @@ if [ "${OPENWRT_EXPAND_ROOT:-0}" = "1" ]; then
 	expand_root_url="https://openwrt.org/_export/code/docs/guide-user/advanced/expand_root?codeblock=3"
 	expand_root_sha256="57722ac27878f61f69e03eb95bbcd744bc70c3ee468b87f79464e001b6ba94be"
 	expand_root_source="$work/expand-root.sh"
-	curl -fsSL -A "" "$expand_root_url" > "$expand_root_source"
+	curl -fsSL "$expand_root_url" > "$expand_root_source"
 	[ "$(shasum -a 256 "$expand_root_source" | cut -d ' ' -f 1)" = "$expand_root_sha256" ] \
 		|| die "expand-root checksum mismatch"
 	mkdir -p "$files/etc/uci-defaults"
