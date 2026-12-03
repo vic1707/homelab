@@ -2,9 +2,9 @@
 ## ansible-galaxy install -f -r .config/requirements.yml
 collections:
   - name: community.openwrt
-    version: 1.11.0
+    version: 1.12.0
   - name: linuxhq.cloudflare
-    version: 2.2.0
+    version: 2.2.1
   - name: moreati.jq
     version: 0.2.1
   - name: vic1707.purelymail
