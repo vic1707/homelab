@@ -35,11 +35,15 @@ uv = "0.13.9"
 compile = false     ## Forces download of precompiled bin
 uv_venv_auto = "create|source"
 
-[hooks]
-postinstall = [
-	"uv sync",
-	"ansible-galaxy install --force -r .config/requirements.yml",
-]
+[deps.uv]
+auto = true
+
+[deps.ansible-galaxy]
+auto = true
+depends = ["uv"]
+sources = [".config/requirements.yml"]
+outputs = [".ansible/collections"]
+run = "ansible-galaxy install --force -r .config/requirements.yml"
 
 [settings]
 experimental = true
