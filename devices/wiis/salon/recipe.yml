@@ -194,30 +194,27 @@ usb:
         # REX USB loader's arguments, over the release's meta.xml cause `video = system` gives a black screen
         - path: ./brawl-settings/rex-usb-loader.meta.xml
           to: /apps/supersmashrex/meta.xml
-        ## Games covers - collisions overwrite, JP then FR then USA
+        ## Games covers - collisions overwrite, JP then FR then EN then USA
         # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-JA packageName=cover-JA
         - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-JA-2026-12-02.zip
           sha256: 96eb1def18f94ceeca85768f0116c41d8a255ae32e2a2bc9b8f79b48089790c4
-          extract:
-            wii/cover/JA/**: /rvloader/covers/
+          extract: { wii/cover/JA/**: /rvloader/covers/ }
         # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-FR packageName=cover-FR
         - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-FR-2026-12-02.zip
           sha256: 0e2e29dabc468d8d82f9763caf078421b210bdb8f7b5dd8a8c615d1b8e616bc0
-          extract:
-            wii/cover/FR/**: /rvloader/covers/
+          extract: { wii/cover/FR/**: /rvloader/covers/ }
+        # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-EN packageName=cover-EN
+        - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-EN-2026-12-02.zip
+          sha256: 54aca55ff5c3428025d3153b2c65f052b6a05f513d5499b197e05493117d0050
+          extract: { wii/cover/EN/**: /rvloader/covers/ }
         # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-US packageName=cover-US
         - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-US-2026-12-02.zip
           sha256: 2fac8ff8bca0cfdee82c9e7c4802fd287696403e284d6c8560edddc9189fe375
-          extract:
-            wii/cover/US/**: /rvloader/covers/
+          extract: { wii/cover/US/**: /rvloader/covers/ }
         # VC the missing link
         - url: https://cdn2.steamgriddb.com/grid/d02f5e7b9dc88dd48a207c74e24652e4.png
           sha256: 22c58243cc2e43ad836883188535c1bbe1055744e69d020bdbf5d56a050810c4
           to: /rvloader/covers/NZTE.png
-        # PAL GC Zelda MasterQuest
-        - url: https://art.gametdb.com/wii/cover/EN/D43P01.png
-          sha256: 1ede459abe06dcd97aa9b955245f1e385770d0cc46023f4fb43ee4902fbd0746
-          to: /rvloader/covers/D43P01.png
         ## Custom default configs
         - path: ./rvloader-defaults/chan.cfg
           to: /rvloader/defaults/chan.cfg

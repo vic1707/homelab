@@ -81,12 +81,19 @@ sd:
         - url: https://wii.hacks.guide/assets/files/bootmii_sd_files.zip
           sha256: 02973f1403f4de00c5f615eaa99ccc9e032476b378f1a18f62d64a056628e9e0
           unpack: /
+        # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-US packageName=cover-US
+        - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-US-2026-12-02.zip
+          sha256: 2fac8ff8bca0cfdee82c9e7c4802fd287696403e284d6c8560edddc9189fe375
+          extract: { wii/cover/US/**: /apps/usbloader_gx/images/ }
+        # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-EN packageName=cover-EN
+        - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-EN-2026-12-02.zip
+          sha256: 54aca55ff5c3428025d3153b2c65f052b6a05f513d5499b197e05493117d0050
+          extract: { wii/cover/EN/**: /apps/usbloader_gx/images/ }
         # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-FR packageName=cover-FR
         - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-FR-2026-12-02.zip
           sha256: 0e2e29dabc468d8d82f9763caf078421b210bdb8f7b5dd8a8c615d1b8e616bc0
-          extract:
-              wii/cover/FR/**: /apps/usbloader_gx/images/
+          extract: { wii/cover/FR/**: /apps/usbloader_gx/images/ }
         # PAL GC Zelda MasterQuest
         - url: https://art.gametdb.com/wii/cover/EN/D43P01.png
           sha256: 1ede459abe06dcd97aa9b955245f1e385770d0cc46023f4fb43ee4902fbd0746
-          to: /rvloader/covers/D43P01.png
+          to: /apps/usbloader_gx/images/D43P01.png
