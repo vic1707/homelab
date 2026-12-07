@@ -11,4 +11,7 @@ extend-ignore-re = [
 
 	# Ignore AGE encrypted blocks in sops metadata
 	"(?s)-----BEGIN AGE ENCRYPTED FILE-----.*?-----END AGE ENCRYPTED FILE-----",
+
+	# Ignore AGE public key
+	"age.[a-zA-Z0-9]{1955}",
 ]
