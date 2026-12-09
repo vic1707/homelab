@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/vic1707/wiiform/main/docs/wiiform.recipe.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/vic1707/wiiform/refs/tags/v1.0.0/docs/wiiform.recipe.schema.json
 nand:
     menu: 4.3E
     setup:

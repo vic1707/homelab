@@ -4,8 +4,8 @@
 set -euo pipefail
 shopt -s nullglob
 
-readonly WIIFORM=ghcr.io/vic1707/wiiform:main
-readonly WII_SEED=ghcr.io/vic1707/wii-seed:main
+readonly WIIFORM=ghcr.io/vic1707/wiiform:v1.0.0
+readonly WII_SEED=ghcr.io/vic1707/wii-seed:v1.0.0
 # wiiform's image has no shell; this one lends it one (see SPLIT_STDIN).
 readonly BUSYBOX=docker.io/library/busybox:1.37.0-musl
 # Directories next to this script that every Wii's recipe may reference (as ../NAME).
