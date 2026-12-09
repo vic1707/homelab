@@ -4,9 +4,10 @@
 version = "v1.95.0" # rt discord - #profile-roundup - Mr. Moro
 
 [Sanni-OSCR]
-# The new oscartreader/oscr-firmware repository is still experimental.
-# renovate: datasource=github-releases depName=Sanni-OSCR packageName=sanni/cartreader extractVersion=^[vV](?<version>\d+\.\d+(?:\.\d+)?)$
-version = "14.3"
+# Updater: https://oscr.tools/update
+# HW v5: Clock Generator and V-Select enabled; RTC disabled.
+# renovate: datasource=git-refs depName=oscartreader/oscr-firmware ref=main
+version = "2aef45726cfd4b85e1ac6ab6469a74f63aa7af7b"
 
 [slzb_mrw10u]
 # renovate: datasource=custom.smlight-slzb-os depName=slzb_mrw10u packageName=slzb-os-u versioning=semver

@@ -14,12 +14,12 @@
 		},
 		{
 			"customType": "regex",
-			"description": "Annotated raw GitHub URLs pinned to a commit",
-			"managerFilePatterns": ["devices/wiis/*/recipe.yml"],
+			"description": "Annotated GitHub commit pins in TOML and Wii recipes",
+			"managerFilePatterns": ["devices/miscs.toml", "devices/wiis/*/recipe.yml"],
 			"matchStrings": [
-				"(?m)^[ \\t]*# renovate: datasource=git-refs depName=(?<depName>\\S+) ref=(?<currentValue>\\S+)[ \\t]*\\r?\\n[ \\t]*(?:-[ \\t]+)?url: https://raw\\.githubusercontent\\.com/(?<packageName>[^/\\s]+/[^/\\s]+)/(?<currentDigest>[a-f0-9]{40})/[^\\s]+"
+				"(?m)^[ \\t]*# renovate: datasource=git-refs depName=(?<depName>[\\w.-]+/[\\w.-]+) ref=(?<currentValue>\\S+)[ \\t]*\\r?\\n[ \\t]*(?:version[ \\t]*=[ \\t]*\"|(?:-[ \\t]+)?github_file:[ \\t]*\\{[ \\t]*repo:[ \\t]*[\\w.-]+/[\\w.-]+,[ \\t]*commit:[ \\t]*(?:&[\\w-]+[ \\t]+)?)(?<currentDigest>[a-f0-9]{40})[ \\t]*[\",]"
 			],
-			"packageNameTemplate": "https://github.com/{{{packageName}}}",
+			"packageNameTemplate": "https://github.com/{{{depName}}}",
 			"datasourceTemplate": "git-refs"
 		},
 		{
