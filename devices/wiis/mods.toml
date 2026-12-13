@@ -15,7 +15,7 @@ version = "v10.0"
 name = "MKW Retro Rewind"
 source = "https://rwfc.net/downloads"
 # renovate: datasource=custom.mkwiiki depName=retro-rewind packageName=Retro_Rewind versioning=semver-coerced
-version = "v6.13.5"
+version = "v6.14.0"
 
 [[mods]]
 name = "Neo Mario Galaxy"
