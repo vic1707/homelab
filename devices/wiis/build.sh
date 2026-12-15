@@ -57,16 +57,12 @@ usage_error() {
 	exit 2
 }
 
-sops_() {
-	sops --config "${root}/.sops.yml" "$@"
-}
-
 # Print a file's plaintext, decrypting it if SOPS encrypted it.
 reveal() {
 	local status
-	status=$(sops_ filestatus "$1")
+	status=$(sops filestatus "$1")
 	if [[ ${status} == '{"encrypted":true}' ]]; then
-		sops_ decrypt "$1"
+		sops decrypt "$1"
 	else
 		cat -- "$1"
 	fi
@@ -123,7 +119,7 @@ extract() {
 	[[ ! -e ${seed} && ! -L ${seed} ]] || die "refusing to replace ${seed}"
 
 	stage=$(mktemp "${wii}/.seed.XXXXXX")
-	dump_seed "${dump}" | sops_ encrypt --filename-override "${seed}" > "${stage}"
+	dump_seed "${dump}" | sops encrypt --filename-override "${seed}" > "${stage}"
 	[[ -s ${stage} ]] || die "SOPS did not produce an encrypted seed"
 	# A hard link publishes the seed atomically, and fails rather than replace one.
 	ln -- "${stage}" "${seed}"
@@ -187,8 +183,10 @@ set -- "${args[@]}"
 root=$(realpath -- "${BASH_SOURCE[0]}")
 root=${root%/*}
 cache=${root}/.cache/wiiform
-if [[ -z ${SOPS_AGE_KEY_FILE:-} && -s ${root}/.wiis.age ]]; then
-	export SOPS_AGE_KEY_FILE=${root}/.wiis.age
+export SOPS_CONFIG=${root}/../../.config/.sops.yml
+key_file=${root}/../../.age-keys/master.age
+if [[ -z ${SOPS_AGE_KEY_FILE:-} && -s ${key_file} ]]; then
+	export SOPS_AGE_KEY_FILE=${key_file}
 fi
 umask 077
 stage=

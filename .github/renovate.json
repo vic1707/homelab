@@ -138,6 +138,10 @@
 			"separateMajorMinor": false
 		},
 		{
+			"matchFileNames": ["devices/switch/settings.yml"],
+			"groupName": "Nintendo Switch",
+		},
+		{
 			"matchFileNames": ["devices/wiis/*/recipe.yml"],
 			"automerge": false,
 			"prBodyNotes": [

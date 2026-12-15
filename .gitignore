@@ -72,8 +72,8 @@
 !devices/*/files/**
 !devices/tv/install.py
 !devices/hydra/firmware.yml
+!devices/switch/settings.yml
 !devices/wiis/*/
-!devices/wiis/.sops.yml
 !devices/wiis/build.sh
 !devices/wiis/mods.toml
 !devices/wiis/.scripts/*.sh
