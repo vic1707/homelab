@@ -78,6 +78,7 @@
 !devices/wiis/mods.toml
 !devices/wiis/.scripts/*.sh
 !devices/wiis/*/seed.yml
+!devices/wiis/.unused/*.seed.yml
 !devices/wiis/recipe.yml
 !devices/wiis/.saves/**
 !devices/wiis/*/recipe.yml
