@@ -105,6 +105,13 @@
 			"transformTemplates": [
 				"{\"releases\": [{\"version\": \"1\", \"digest\": $decodeUrlComponent($match($join(releases.version, '\\n'), /REX_Release_([^\"\\/]+?)_-_Wii\\.rar/).groups[0])}]}"
 			]
+		},
+		"nexusmods": {
+			"defaultRegistryUrlTemplate": "https://www.nexusmods.com/{{packageName}}",
+			"format": "plain",
+			"transformTemplates": [
+				"{\"releases\":[{\"version\":$match($join(releases.version, '\\n'), /<meta property=\"twitter:data1\" content=\"([^\"]+)\"/).groups[0]}]}"
+			]
 		}
 	},
 	"packageRules": [
