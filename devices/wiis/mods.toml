@@ -9,7 +9,7 @@ status = "discontinued"
 name = "MKW Deluxe"
 source = "https://mkwiiki.org/wiki/Mario_Kart_Wii_Deluxe"
 # renovate: datasource=custom.mkwiiki depName=mkw-deluxe packageName=Mario_Kart_Wii_Deluxe versioning=semver-coerced
-version = "v10.0"
+version = "v10.5"
 
 [[mods]]
 name = "MKW Retro Rewind"
