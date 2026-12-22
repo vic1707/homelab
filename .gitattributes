@@ -1,1 +1,2 @@
 *.bin binary -diff -merge -text
+.openwrt-base/expand-root.sh.inc text eol=lf

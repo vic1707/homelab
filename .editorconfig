@@ -9,3 +9,6 @@ indent_style = space
 
 [{.ansible,.venv}/**]
 ignore = true
+
+[.openwrt-base/expand-root.sh.inc]
+insert_final_newline = false

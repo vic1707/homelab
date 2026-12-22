@@ -22,6 +22,7 @@
 
 !.openwrt-base/
 !.openwrt-base/build.sh
+!.openwrt-base/expand-root.sh.inc
 !.openwrt-base/*/
 !.openwrt-base/*/preset.env
 !.openwrt-base/*/files/

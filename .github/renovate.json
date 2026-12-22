@@ -146,7 +146,7 @@
 		},
 		{
 			"matchFileNames": ["devices/switch/settings.yml"],
-			"groupName": "Nintendo Switch",
+			"groupName": "Nintendo Switch"
 		},
 		{
 			"matchFileNames": ["devices/wiis/*/recipe.yml"],
