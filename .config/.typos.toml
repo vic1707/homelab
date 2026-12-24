@@ -14,4 +14,7 @@ extend-ignore-re = [
 
 	# Ignore AGE public key
 	"age.[a-zA-Z0-9]{1955}",
+
+	# tool name
+	"parm", "PARM"
 ]
