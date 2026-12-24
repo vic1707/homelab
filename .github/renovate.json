@@ -14,10 +14,10 @@
 		},
 		{
 			"customType": "regex",
-			"description": "Annotated GitHub commit pins in TOML and Wii recipes",
-			"managerFilePatterns": ["devices/miscs.toml", "devices/wiis/*/recipe.yml"],
+			"description": "Annotated GitHub commit pins (github_file and github_tree) in TOML, Wii recipes and Switch settings",
+			"managerFilePatterns": ["devices/miscs.toml", "devices/wiis/*/recipe.yml", "devices/switch/recipe.parmentier.yml"],
 			"matchStrings": [
-				"(?m)^[ \\t]*# renovate: datasource=git-refs depName=(?<depName>[\\w.-]+/[\\w.-]+) ref=(?<currentValue>\\S+)[ \\t]*\\r?\\n[ \\t]*(?:version[ \\t]*=[ \\t]*\"|(?:-[ \\t]+)?github_file:[ \\t]*\\{[ \\t]*repo:[ \\t]*[\\w.-]+/[\\w.-]+,[ \\t]*commit:[ \\t]*(?:&[\\w-]+[ \\t]+)?)(?<currentDigest>[a-f0-9]{40})[ \\t]*[\",]"
+				"(?m)^[ \\t]*# renovate: datasource=git-refs depName=(?<depName>[\\w.-]+/[\\w.-]+) ref=(?<currentValue>\\S+)[ \\t]*\\r?\\n[ \\t]*(?:version[ \\t]*=[ \\t]*\"|(?:-[ \\t]+)?github_(?:file|tree):[ \\t]*\\{[ \\t]*repo:[ \\t]*[\\w.-]+/[\\w.-]+,[ \\t]*commit:[ \\t]*(?:&[\\w-]+[ \\t]+)?)(?<currentDigest>[a-f0-9]{40})[ \\t]*[\",]"
 			],
 			"packageNameTemplate": "https://github.com/{{{depName}}}",
 			"datasourceTemplate": "git-refs"
@@ -112,7 +112,27 @@
 			"transformTemplates": [
 				"{\"releases\":[{\"version\":$match($join(releases.version, '\\n'), /<meta property=\"twitter:data1\" content=\"([^\"]+)\"/).groups[0]}]}"
 			]
+		},
+		"ctgpdx": {
+			"defaultRegistryUrlTemplate": "https://www.ctgpdx.com/download",
+			"format": "plain",
+			"transformTemplates": [
+				"{\"releases\":[$distinct($match($join(releases.version, '\\n'), /latest version of CTGP Deluxe \\((\\d+(\\.\\d+)+)\\)/).groups[0]).{\"version\": $}]}"
+			]
+		},
+		"gamebanana": {
+			"defaultRegistryUrlTemplate": "https://gamebanana.com/apiv11/Mod/{{packageName}}/ProfilePage",
+			"format": "json",
+			"transformTemplates": ["{\"releases\":[{\"version\": _sVersion}]}"]
+		},
+		"switch-fw": {
+			"defaultRegistryUrlTemplate": "https://switch.hacks.guide/extras/updating",
+			"format": "plain",
+			"transformTemplates": [
+				"{\"releases\":[{\"version\":$match($join(releases.version, '\\n'), /Firmware (\\d+\\.\\d+\\.\\d+) is supported/).groups[0],\"homepage\":\"https://switch.hacks.guide/extras/updating\"}]}"
+			]
 		}
+
 	},
 	"packageRules": [
 		{
@@ -145,7 +165,7 @@
 			"separateMajorMinor": false
 		},
 		{
-			"matchFileNames": ["devices/switch/settings.yml"],
+			"matchFileNames": ["devices/switch/recipe.parmentier.yml"],
 			"groupName": "Nintendo Switch"
 		},
 		{

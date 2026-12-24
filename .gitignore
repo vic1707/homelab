@@ -73,7 +73,10 @@
 !devices/*/files/**
 !devices/tv/install.py
 !devices/hydra/firmware.yml
-!devices/switch/settings.yml
+!devices/switch/recipe.parmentier.yml
+!devices/switch/custom_bootlogos.zip
+!devices/switch/sd.sh
+!devices/switch/parmentier.lock
 !devices/wiis/*/
 !devices/wiis/build.sh
 !devices/wiis/mods.toml

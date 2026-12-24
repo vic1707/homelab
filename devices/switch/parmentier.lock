@@ -1,0 +1,228 @@
+# Written by parmentier: `parm lock` adds what is missing, `parm update` resolves again.
+version = 1
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "Atmosphere-NX/Atmosphere"
+tag = "1.12.3"
+asset = "atmosphere-*+hbl-2.4.5+hbmenu-3.6.1.zip"
+resolved_tag = "1.12.3"
+resolved_asset = "atmosphere-1.12.3-master-5a18bc2f0+hbl-2.4.5+hbmenu-3.6.1.zip"
+url = "https://github.com/Atmosphere-NX/Atmosphere/releases/download/1.12.3/atmosphere-1.12.3-master-5a18bc2f0%2Bhbl-2.4.5%2Bhbmenu-3.6.1.zip"
+sha256 = "1620efbe44ac8a5544457fbfdf77f4aedb15fc24f11b8893ad0c16dc5ad52146"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "CTCaer/hekate"
+tag = "v6.5.6"
+asset = "hekate_ctcaer_*_Nyx_1.9.5.zip"
+resolved_tag = "v6.5.6"
+resolved_asset = "hekate_ctcaer_6.5.6_Nyx_1.9.5.zip"
+url = "https://github.com/CTCaer/hekate/releases/download/v6.5.6/hekate_ctcaer_6.5.6_Nyx_1.9.5.zip"
+sha256 = "879d539350d830c6afb4d8f6baf5a7c604dc63c162899074e38441a663a47cf7"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "Horizon-OC/Horizon-OC"
+tag = "2.6.2"
+asset = "dist.zip"
+resolved_tag = "2.6.2"
+resolved_asset = "dist.zip"
+url = "https://github.com/Horizon-OC/Horizon-OC/releases/download/2.6.2/dist.zip"
+sha256 = "7a746915b8bbbe956e868e68406741b2c4414fb1368d3b758456aa248a606519"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "Lightos1/NX-FanControl"
+tag = "1.1.3"
+asset = "NX-FanControl.zip"
+resolved_tag = "1.1.3"
+resolved_asset = "NX-FanControl.zip"
+url = "https://github.com/Lightos1/NX-FanControl/releases/download/1.1.3/NX-FanControl.zip"
+sha256 = "8471cf075f8d6228ca6f46c7a461d0124b710fc4d9f93ad123f31f2f28797c8d"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "NaGaa95/TegraBurn-NX"
+tag = "1.0.0"
+asset = "TegraBurn.nro"
+resolved_tag = "1.0.0"
+resolved_asset = "TegraBurn.nro"
+url = "https://github.com/NaGaa95/TegraBurn-NX/releases/download/1.0.0/TegraBurn.nro"
+sha256 = "96265eeaa5e72f97a97117b59dcbffb71af830ab8085c91d203e53029f1d6705"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "NaGaa95/sphaira"
+tag = "1.1.5"
+asset = "sphaira.zip"
+resolved_tag = "1.1.5"
+resolved_asset = "sphaira.zip"
+url = "https://github.com/NaGaa95/sphaira/releases/download/1.1.5/sphaira.zip"
+sha256 = "0d0ba4af8d279faf4719e17892692bb1a3e25ed85ab580638d05f0919d1af926"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "dominatorul/ReverseNX-RT"
+tag = "2.2.1"
+asset = "ReverseNX-RT-ovl.ovl"
+resolved_tag = "2.2.1"
+resolved_asset = "ReverseNX-RT-ovl.ovl"
+url = "https://github.com/dominatorul/ReverseNX-RT/releases/download/2.2.1/ReverseNX-RT-ovl.ovl"
+sha256 = "049c31de448f48851cc0c5b6ed711546e6c8563c1f97199571fad0a39460ba93"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "impeeza/sys-patch"
+tag = "v1.6.3.0"
+asset = "sys-patch-*.zip"
+resolved_tag = "v1.6.3.0"
+resolved_asset = "sys-patch-v1.6.3.0.zip"
+url = "https://github.com/impeeza/sys-patch/releases/download/v1.6.3.0/sys-patch-v1.6.3.0.zip"
+sha256 = "089ecb8c951fbfdf892123e229dda7a3412633faddcab7a5f67b261bee945b81"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "masagrator/FPSLocker"
+tag = "3.5.1"
+asset = "FPSLocker.ovl"
+resolved_tag = "3.5.1"
+resolved_asset = "FPSLocker.ovl"
+url = "https://github.com/masagrator/FPSLocker/releases/download/3.5.1/FPSLocker.ovl"
+sha256 = "8938c08a8b3d9cf7f65ecf7660aad418a487ccafa0489c48907f804e1517f672"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "masagrator/SaltyNX"
+tag = "2.1.5"
+asset = "SaltyNX.zip"
+resolved_tag = "2.1.5"
+resolved_asset = "SaltyNX.zip"
+url = "https://github.com/masagrator/SaltyNX/releases/download/2.1.5/SaltyNX.zip"
+sha256 = "6af47f3fab66c28187235eaa6f5b853a1bcbed4c8b7ca95b04547107cdb06104"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "masagrator/sys-dock"
+tag = "1.0.2"
+asset = "sys-dock.zip"
+resolved_tag = "1.0.2"
+resolved_asset = "sys-dock.zip"
+url = "https://github.com/masagrator/sys-dock/releases/download/1.0.2/sys-dock.zip"
+sha256 = "2ba2678d8617656d3a2887871658638881b6efd7f05a70debb59b3a660359dae"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "meganukebmp/Switch_90DNS_tester"
+tag = "v1.1.0"
+asset = "Switch_90DNS_tester.nro"
+resolved_tag = "v1.1.0"
+resolved_asset = "Switch_90DNS_tester.nro"
+url = "https://github.com/meganukebmp/Switch_90DNS_tester/releases/download/v1.1.0/Switch_90DNS_tester.nro"
+sha256 = "0ce5c67e93983f14161148b8796726ebf6b4f86ffb77b49b842fe017c7e5fd14"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "ndeadly/MissionControl"
+tag = "v0.16.2"
+asset = "MissionControl-0.16.2-master-ae377e66.zip"
+resolved_tag = "v0.16.2"
+resolved_asset = "MissionControl-0.16.2-master-ae377e66.zip"
+url = "https://github.com/ndeadly/MissionControl/releases/download/v0.16.2/MissionControl-0.16.2-master-ae377e66.zip"
+sha256 = "b36fe8478bd498a69915ed293f5f3a008b6ee3397e1f365867e6153a8e8d41a9"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "ppkantorski/Ultrahand-Overlay"
+tag = "v2.6.5"
+asset = "sdout.zip"
+resolved_tag = "v2.6.5"
+resolved_asset = "sdout.zip"
+url = "https://github.com/ppkantorski/Ultrahand-Overlay/releases/download/v2.6.5/sdout.zip"
+sha256 = "560ad5eb67069744d035bbd7b3d474fc6b56d2ce4446cc8177f71a9aa22298bc"
+
+[[recipe."recipe.parmentier.yml".github]]
+repo = "sthetix/Lockpick_RCM_Pro"
+tag = "2.2.0"
+asset = "Lockpick_RCM_Pro-*.zip"
+resolved_tag = "2.2.0"
+resolved_asset = "Lockpick_RCM_Pro-2.2.0.zip"
+url = "https://github.com/sthetix/Lockpick_RCM_Pro/releases/download/2.2.0/Lockpick_RCM_Pro-2.2.0.zip"
+sha256 = "41011c1d018ca359dca6bd52b460cf5e52fb38d574b028958b876967cb13f577"
+
+[[recipe."recipe.parmentier.yml".github_file]]
+repo = "DaDev123/Rando-Releases"
+commit = "82de442664409da85af49b3959a61cd5a23ad6dc"
+path = "downloads/SMO-Randomizer-Switch.zip"
+blob = "d04d27372a39cced02cf1013b1541c8b34aa1f23"
+size = 40825703
+sha256 = "a90116320f49c5ca54266e0b894c16f70929c54d8965e96467c94b862035caaa"
+
+[[recipe."recipe.parmentier.yml".github_tree]]
+repo = "masagrator/FPSLocker-Warehouse"
+commit = "b035d96e26a3572f9c34c229c6e10baa64ab28f5"
+path = "**/{01007EF00011E000,0100F2C0115B6000,0100FF500E34A000}/**"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/01007EF00011E000/8E9978D50BDD20B4.yaml"
+blob = "3938819fb8eac2bc5dc7671549fbae7ed0058c72"
+size = 4940
+sha256 = "bb40b033067f51d61932764466cbe69fc60ceb883c825167b6a61b9e6cea4137"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/01007EF00011E000/A12F75F49B36F4B8.yaml"
+blob = "e014e02016051d9ad56c79ed73f1f55a13974fa4"
+size = 3224
+sha256 = "1bff657862d06b27515760f91fed9ede65a4eb204d9a84abc02937be4a620e49"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/01007EF00011E000/CD57B23FA4BBAD65.yaml"
+blob = "624128a0f1a1a5ebcd7da7d8317a1f40de97b054"
+size = 4256
+sha256 = "a5ccef86ce40f8c8ce3b9eb92882a713e6546bebee571cc637c3010fd3114d82"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/01007EF00011E000/DE0B6AC4EFC1DDA7.yaml"
+blob = "a36ed16021988aa1fb7d8641a9a6fb8977a73d6c"
+size = 3777
+sha256 = "4ad7c6db56585016bdf86922a4d0c7a15b02821a9d91096e24d6ac44f650126f"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/0100F2C0115B6000/277178B7DBA1B6D4.yaml"
+blob = "572f359091cd872503b2dec7d4b48edc7524f08f"
+size = 4556
+sha256 = "bcdf861141ef525e147ae2616a2c3b43a87e7ac42516b7e687e2ab67926b5a07"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/0100F2C0115B6000/5CB42B1CF25469FB.yaml"
+blob = "bd8fc21e07eff1648f630752e30819ef964e6bf6"
+size = 4403
+sha256 = "0b49470c5b52d2db173dfd0b7476ad788d8507b217503e1c3aa14c696c56dd97"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/0100F2C0115B6000/6265F94D606242CE.yaml"
+blob = "91e9e6c49d8995eaa5f67afd5b5b47f512301d58"
+size = 3802
+sha256 = "f74ec446b549680901391c990f835512b47b38a126ac4bdbcbcd0999485a29fe"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/0100F2C0115B6000/965EAB9CEB8EB867.yaml"
+blob = "c2861d774d621050afda09114269749a34eb657a"
+size = 4199
+sha256 = "58fd5c025d4b8ca6a2b8fa6b860e9b8331e3d71ade9a240a12003ea3d4923afc"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/0100F2C0115B6000/9B4E43650501A4D4.yaml"
+blob = "417fd10061bb282603faa0bc9e12b05b5e5cf6aa"
+size = 3894
+sha256 = "47e15f4c7a99cd87b1c21efcb76a8a662a7334c8ed9bc1e05703254fbb5a54a1"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/0100F2C0115B6000/E14FEFF36CC9362C.yaml"
+blob = "3468ae8cdd10ffc93b6537efcbede2b69f3ec400"
+size = 4373
+sha256 = "910e253a8f3de2d1b887a270eb56630ca64c44d4e64d0ab7b1e0196712e6b352"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/0100FF500E34A000/7E1DF8E08D60544B.yaml"
+blob = "128bb70a162ce1e3a3b43b786283137143b73260"
+size = 1102
+sha256 = "4854b09779817fdd2f6d09f08b15ad5286853d4c96f20961c45ccdf936422818"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "SaltySD/plugins/FPSLocker/patches/0100FF500E34A000/92C78BB3DCBBC3F7.yaml"
+blob = "962cb69a27559133ea42aaca313d0b9140c519f3"
+size = 423
+sha256 = "7947deecec0620b2012dba52e32c16ffa70559080e8ca1a79013595f969ca77d"
+
+[[recipe."recipe.parmentier.yml".github_tree.files]]
+path = "atmosphere/contents/0100F2C0115B6000/exefs/main.npdm"
+blob = "27a5cd21a43fac1e0aa48fbb940ff555f14a3f78"
+size = 1580
+sha256 = "d593a80e5e53f8603afab0655af31bac0aa37ebf8ab8e205017e38b581d9a006"
