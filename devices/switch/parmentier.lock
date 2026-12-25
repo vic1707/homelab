@@ -56,6 +56,15 @@ url = "https://github.com/NaGaa95/sphaira/releases/download/1.1.5/sphaira.zip"
 sha256 = "0d0ba4af8d279faf4719e17892692bb1a3e25ed85ab580638d05f0919d1af926"
 
 [[recipe."recipe.parmentier.yml".github]]
+repo = "XITRIX/Moonlight-Switch"
+tag = "v1.5.0"
+asset = "Moonlight-Switch.nro"
+resolved_tag = "v1.5.0"
+resolved_asset = "Moonlight-Switch.nro"
+url = "https://github.com/XITRIX/Moonlight-Switch/releases/download/v1.5.0/Moonlight-Switch.nro"
+sha256 = "594167a17b587d3bf828ea3477afbe71c114b4ef5d25940ea4ca831788d0af69"
+
+[[recipe."recipe.parmentier.yml".github]]
 repo = "dominatorul/ReverseNX-RT"
 tag = "2.2.1"
 asset = "ReverseNX-RT-ovl.ovl"
