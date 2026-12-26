@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/vic1707/wiiform/refs/tags/v1.0.0/docs/wiiform.recipe.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/vic1707/wiiform/refs/tags/v2.0.0/docs/wiiform.recipe.schema.json
 nand:
     menu: 4.3E
     wifi:
@@ -94,40 +94,51 @@ nand:
             - mark_network_tested
         background_music: no_sfx_and_background_music
 sd:
+    profile: fat32
     bootmii:
         video: pal60
         autoboot: sysmenu
         boot_delay: 3
-    bundles:
-        - url: https://wii.hacks.guide/assets/files/bootmii_sd_files.zip
-          sha256: 02973f1403f4de00c5f615eaa99ccc9e032476b378f1a18f62d64a056628e9e0
-          unpack: /
-        ## Brawl mods
-        # renovate: datasource=github-releases depName=Project-Plus-Development-Team/PPlusReleases
-        - github:
-            repo: Project-Plus-Development-Team/PPlusReleases
-            tag: v3.2.1
-            asset: Project+.v3.2.1.Wii.zip
-          extract:
-            '*/Project+/**': /Project+/
-            '*/private/**': /private/
-        # Super Smash REX (https://www.rexbuild.site/downloads)
-        # renovate: datasource=custom.rexbuild depName=super-smash-rex-wii version=1 digest=0½_Hotfix_1
-        - url: https://download2343.mediafire.com/7zvbfvx153fgP8w8XJru8gxTLMQ3P9JUwEAzF5rS1pX5U0mWW3J98f0Q29h7rPnyMGEvtcCuF6EwEraGa6FfrOH0QmHKz_ua5KjsjFjoNv0ANJEnqhI4x7wZ7ybKzjq1SrR7W4iZw6Eb2dAmAc4wsbrkQb1D0ni77Mw48Po3icvz/sub9mx6crxhhyw3/REX+Release+0%C2%BD+Hotfix+1+-+Wii.rar
-          sha256: 4c5feeaef44ec2659a483ffc5c3560e762c0900e59531d14cfb20025a19508c6
-          extract:
-            '*/rex_/**': /rex_/
-            '*/codes/**': /codes/
-            '*/gameconfig.txt': /
-            '*/config.dat': /
-        # Project+ launcher settings, over the release's:
-        # game's own video mode (videomode = 0, Disc Default: forced modes give color bars),
-        # boot straight from USB, no online update check, saves on the real NAND
-        - path: ./brawl-settings/project+-loader.cfg
-          to: /Project+/launcher/loader.cfg
-        - path: ./brawl-settings/project+-config.xml
-          to: /Project+/launcher/config.xml
+    packages:
+        bootmii-files:
+            url: https://wii.hacks.guide/assets/files/bootmii_sd_files.zip
+            sha256: 02973f1403f4de00c5f615eaa99ccc9e032476b378f1a18f62d64a056628e9e0
+            unpack: /
+    parts:
+        brawl:
+            packages:
+                ## Brawl mods
+                # renovate: datasource=github-releases depName=Project-Plus-Development-Team/PPlusReleases
+                project-plus:
+                    github:
+                        repo: Project-Plus-Development-Team/PPlusReleases
+                        tag: v3.2.1
+                        asset: Project+.v3.2.1.Wii.zip
+                    extract:
+                        '*/Project+/**': /Project+/
+                        '*/private/**': /private/
+                # Super Smash REX (https://www.rexbuild.site/downloads)
+                # renovate: datasource=custom.rexbuild depName=super-smash-rex-wii version=1 digest=0½_Hotfix_1
+                super-smash-rex:
+                    url: https://download2343.mediafire.com/7zvbfvx153fgP8w8XJru8gxTLMQ3P9JUwEAzF5rS1pX5U0mWW3J98f0Q29h7rPnyMGEvtcCuF6EwEraGa6FfrOH0QmHKz_ua5KjsjFjoNv0ANJEnqhI4x7wZ7ybKzjq1SrR7W4iZw6Eb2dAmAc4wsbrkQb1D0ni77Mw48Po3icvz/sub9mx6crxhhyw3/REX+Release+0%C2%BD+Hotfix+1+-+Wii.rar
+                    sha256: 4c5feeaef44ec2659a483ffc5c3560e762c0900e59531d14cfb20025a19508c6
+                    extract:
+                        '*/rex_/**': /rex_/
+                        '*/codes/**': /codes/
+                        '*/gameconfig.txt': /
+                        '*/config.dat': /
+                # Project+ launcher settings, over the release's:
+                # game's own video mode (videomode = 0, Disc Default: forced modes give color bars),
+                # boot straight from USB, no online update check, saves on the real NAND
+                project-plus-loader:
+                    path: ./brawl-settings/project+-loader.cfg
+                    to: /Project+/launcher/loader.cfg
+                project-plus-config:
+                    path: ./brawl-settings/project+-config.xml
+                    to: /Project+/launcher/config.xml
+
 usb:
+    profile: fat32
     apps:
         cleanrip:
             # renovate: datasource=github-releases depName=emukidid/cleanrip
@@ -163,62 +174,32 @@ usb:
                     # renovate: datasource=github-releases depName=alexishida/gcmm-ex versioning=loose
                     url: https://raw.githubusercontent.com/alexishida/gcmm-ex/v1.0.1/hbc/icon.png
                     sha256: 4cbdd62d7f4b48f07dd4749718f1fdebaac0c1bf6862f19113a720f70bc982ed
-        # Brawl mod loaders (data on the SD card, see sd.bundles)
-        project+:
-            github:
-                repo: Project-Plus-Development-Team/PPlusReleases
-                tag: v3.2.1
-                asset: Project+.v3.2.1.Wii.zip
-            folder: '*/apps/project+'
-        supersmashrex:
-            url: https://download2343.mediafire.com/7zvbfvx153fgP8w8XJru8gxTLMQ3P9JUwEAzF5rS1pX5U0mWW3J98f0Q29h7rPnyMGEvtcCuF6EwEraGa6FfrOH0QmHKz_ua5KjsjFjoNv0ANJEnqhI4x7wZ7ybKzjq1SrR7W4iZw6Eb2dAmAc4wsbrkQb1D0ni77Mw48Po3icvz/sub9mx6crxhhyw3/REX+Release+0%C2%BD+Hotfix+1+-+Wii.rar
-            sha256: 4c5feeaef44ec2659a483ffc5c3560e762c0900e59531d14cfb20025a19508c6
-            folder: '*/apps/REX USB LOADER'
-    bundles:
+    packages:
         # renovate: datasource=github-releases depName=Aurelio92/RVLoader
         # - github: { repo: Aurelio92/RVLoader, tag: v2.1, asset: RVLoader_v2.1.zip }
         #   sha256: 31802b749b1658e45a402264d378f7a5b738abf8a4183cf1eb527551d811b404
-        - github:
-            repo: vic1707/RVLoader
-            tag: v2.2-unofficial.7
-            asset: RVLoader_v2.2-unofficial.7.zip
-          extract:
-            '*/apps/RVLoader/**': /apps/RVLoader/
-            '*/rvloader/**': /rvloader/
-            '*/LCDDriver.bit': /
-        # REX USB loader's arguments, over the release's meta.xml cause `video = system` gives a black screen
-        - path: ./brawl-settings/rex-usb-loader.meta.xml
-          to: /apps/supersmashrex/meta.xml
-        ## Games covers - collisions overwrite, JP then FR then EN then USA
-        # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-JA packageName=cover-JA
-        - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-JA-2026-12-02.zip
-          sha256: 96eb1def18f94ceeca85768f0116c41d8a255ae32e2a2bc9b8f79b48089790c4
-          extract: { wii/cover/JA/**: /rvloader/covers/ }
-        # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-FR packageName=cover-FR
-        - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-FR-2026-12-02.zip
-          sha256: 0e2e29dabc468d8d82f9763caf078421b210bdb8f7b5dd8a8c615d1b8e616bc0
-          extract: { wii/cover/FR/**: /rvloader/covers/ }
-        # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-EN packageName=cover-EN
-        - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-EN-2026-12-02.zip
-          sha256: 54aca55ff5c3428025d3153b2c65f052b6a05f513d5499b197e05493117d0050
-          extract: { wii/cover/EN/**: /rvloader/covers/ }
-        # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-US packageName=cover-US
-        - url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-US-2026-12-02.zip
-          sha256: 2fac8ff8bca0cfdee82c9e7c4802fd287696403e284d6c8560edddc9189fe375
-          extract: { wii/cover/US/**: /rvloader/covers/ }
-        # VC the missing link
-        - url: https://cdn2.steamgriddb.com/grid/d02f5e7b9dc88dd48a207c74e24652e4.png
-          sha256: 22c58243cc2e43ad836883188535c1bbe1055744e69d020bdbf5d56a050810c4
-          to: /rvloader/covers/NZTE.png
+        rvloader-release:
+            github:
+                repo: vic1707/RVLoader
+                tag: v2.2-unofficial.7
+                asset: RVLoader_v2.2-unofficial.7.zip
+            extract:
+                '*/apps/RVLoader/**': /apps/RVLoader/
+                '*/rvloader/**': /rvloader/
+                '*/LCDDriver.bit': /
         ## Custom default configs
-        - path: ./rvloader-defaults/chan.cfg
-          to: /rvloader/defaults/chan.cfg
-        - path: ./rvloader-defaults/vc.cfg
-          to: /rvloader/defaults/vc.cfg
-        - path: ./rvloader-defaults/gc.cfg
-          to: /rvloader/defaults/gc.cfg
-        - path: ./rvloader-defaults/wii.cfg
-          to: /rvloader/defaults/wii.cfg
+        default-chan:
+            path: ./rvloader-defaults/chan.cfg
+            to: /rvloader/defaults/chan.cfg
+        default-vc:
+            path: ./rvloader-defaults/vc.cfg
+            to: /rvloader/defaults/vc.cfg
+        default-gc:
+            path: ./rvloader-defaults/gc.cfg
+            to: /rvloader/defaults/gc.cfg
+        default-wii:
+            path: ./rvloader-defaults/wii.cfg
+            to: /rvloader/defaults/wii.cfg
     rvloader:
         games:
             # Melee variants use Native SI; Nintendont's exit combo is unavailable for them.
@@ -265,6 +246,60 @@ usb:
                 GM4P:
                     - url: https://gc-saves.com/saves/mario_kart_double_dash_pal.gci
                       sha256: e0e4d5f5b3c1e7630c0155cd6c885036a061808712fb3db5caa1a9ec56006afb
+
+    parts:
+        brawl:
+            apps:
+                # Brawl mod loaders (their data is in the SD card's brawl part)
+                project+:
+                    github:
+                        repo: Project-Plus-Development-Team/PPlusReleases
+                        tag: v3.2.1
+                        asset: Project+.v3.2.1.Wii.zip
+                    folder: '*/apps/project+'
+                supersmashrex:
+                    url: https://download2343.mediafire.com/7zvbfvx153fgP8w8XJru8gxTLMQ3P9JUwEAzF5rS1pX5U0mWW3J98f0Q29h7rPnyMGEvtcCuF6EwEraGa6FfrOH0QmHKz_ua5KjsjFjoNv0ANJEnqhI4x7wZ7ybKzjq1SrR7W4iZw6Eb2dAmAc4wsbrkQb1D0ni77Mw48Po3icvz/sub9mx6crxhhyw3/REX+Release+0%C2%BD+Hotfix+1+-+Wii.rar
+                    sha256: 4c5feeaef44ec2659a483ffc5c3560e762c0900e59531d14cfb20025a19508c6
+                    folder: '*/apps/REX USB LOADER'
+                    # The release's meta.xml asks for `video = system`, which gives a black screen:
+                    # the transform leaves it out, and the brawl-settings one takes its place.
+                    transform: |
+                        local kept = {}
+                        for _, name in ipairs(...) do
+                          if not name:match("apps/REX USB LOADER/meta%.xml$") then table.insert(kept, name) end
+                        end
+                        return kept
+                    files:
+                        meta.xml: { path: ./brawl-settings/rex-usb-loader.meta.xml }
+        covers:
+            packages:
+                ## Games covers - collisions overwrite, JP then FR then EN then USA
+                # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-JA packageName=cover-JA
+                covers-ja:
+                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-JA-2026-12-02.zip
+                    sha256: 96eb1def18f94ceeca85768f0116c41d8a255ae32e2a2bc9b8f79b48089790c4
+                    extract: { wii/cover/JA/**: /rvloader/covers/ }
+                # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-FR packageName=cover-FR
+                covers-fr:
+                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-FR-2026-12-02.zip
+                    sha256: 0e2e29dabc468d8d82f9763caf078421b210bdb8f7b5dd8a8c615d1b8e616bc0
+                    extract: { wii/cover/FR/**: /rvloader/covers/ }
+                # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-EN packageName=cover-EN
+                covers-en:
+                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-EN-2026-12-02.zip
+                    sha256: 54aca55ff5c3428025d3153b2c65f052b6a05f513d5499b197e05493117d0050
+                    extract: { wii/cover/EN/**: /rvloader/covers/ }
+                # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-US packageName=cover-US
+                covers-us:
+                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-US-2026-12-02.zip
+                    sha256: 2fac8ff8bca0cfdee82c9e7c4802fd287696403e284d6c8560edddc9189fe375
+                    extract: { wii/cover/US/**: /rvloader/covers/ }
+                # VC the missing link
+                cover-nzte:
+                    url: https://cdn2.steamgriddb.com/grid/d02f5e7b9dc88dd48a207c74e24652e4.png
+                    sha256: 22c58243cc2e43ad836883188535c1bbe1055744e69d020bdbf5d56a050810c4
+                    to: /rvloader/covers/NZTE.png
+
 # yaml-language-server-disable Property sops is not allowed.
 sops:
     age:

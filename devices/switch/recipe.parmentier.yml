@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://github.com/vic1707/parmentier/releases/download/v0.1.0/parmentier.schema.json
 # Don't forget: https://rentry.co/howtoget60fps#fixing-archive-bit
 # Copying from macOS sets the archive bit on folders. Run hekate's Tools › Arch bit • RCM • Touch › Fix Archive Bit after each copy.
 
@@ -387,6 +388,7 @@ targets:
                         # The zip wraps everything in SMO-Randomizer-Switch/.
                         folder: { from: "*/atmosphere/contents/0100000000010000", to: /atmosphere/contents/0100000000010000/ }
 
+# yaml-language-server-disable Property sops is not allowed.
 sops:
     age:
         - enc: |
