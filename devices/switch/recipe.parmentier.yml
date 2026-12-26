@@ -173,7 +173,7 @@ targets:
 
             horizon-oc:
                 # renovate: datasource=github-releases depName=Horizon-OC/Horizon-OC
-                github: { repo: Horizon-OC/Horizon-OC, tag: 2.6.2, asset: dist.zip }
+                github: { repo: Horizon-OC/Horizon-OC, tag: 2.7.0, asset: dist.zip }
                 unpack: /
                 # Note: Speedos: 1596/1609/1642 - Samsung AM-MGCJ RAM
                 files:
@@ -286,7 +286,7 @@ targets:
                 # - Tears of the Kingdom (0100F2C0115B6000)
                 # - Xenoblade Chronicles: Definitive Edition (0100FF500E34A000)
                 # renovate: datasource=git-refs depName=masagrator/FPSLocker-Warehouse ref=v4
-                github_tree: { repo: masagrator/FPSLocker-Warehouse, commit: b035d96e26a3572f9c34c229c6e10baa64ab28f5, path: "**/{01007EF00011E000,0100F2C0115B6000,0100FF500E34A000}/**" }
+                github_tree: { repo: masagrator/FPSLocker-Warehouse, commit: e1edd8614d8f89c430b39b65a9287f1ba9e36c66, path: "**/{01007EF00011E000,0100F2C0115B6000,0100FF500E34A000}/**" }
                 unpack: /
 
             reversenx-rt:
@@ -306,7 +306,7 @@ targets:
 
             sphaira:
                 # renovate: datasource=github-releases depName=NaGaa95/sphaira
-                github: { repo: NaGaa95/sphaira, tag: 1.1.5, asset: sphaira.zip }
+                github: { repo: NaGaa95/sphaira, tag: 1.1.6, asset: sphaira.zip }
                 unpack: /
                 # sphaira replaces hbmenu: hbl launches /hbmenu.nro. Atmosphère's post has moved the stock one.
                 post: tree:copy("/switch/sphaira/sphaira.nro", "/hbmenu.nro")
