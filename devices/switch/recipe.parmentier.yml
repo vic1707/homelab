@@ -4,7 +4,7 @@
 
 # Maybe worth adopting once non default
 # - /config/NX-FanControl/config.ini: fan curves.
-# - /config/horizon-oc/config.ini: overclock values.
+# - /config/horizon-oc/settings.ini: hoc-clk's settings, beyond is_first_load.
 # - /config/sphaira/config.ini.
 # - /SMO-Randomizer/config.bin and server.ini.
 
@@ -31,6 +31,9 @@ targets:
             # # The console's
             - /Nintendo
             - /emuMMC
+            # # Mod files
+            - /SMO-Randomizer
+
         packages:
             ##########
             ## BOOT ##
@@ -174,7 +177,7 @@ targets:
 
             horizon-oc:
                 # renovate: datasource=github-releases depName=Horizon-OC/Horizon-OC
-                github: { repo: Horizon-OC/Horizon-OC, tag: 2.6.2, asset: dist.zip }
+                github: { repo: Horizon-OC/Horizon-OC, tag: 2.7.0, asset: dist.zip }
                 unpack: /
                 # Note: Speedos: 1596/1609/1642 - Samsung AM-MGCJ RAM
                 files:
@@ -211,24 +214,28 @@ targets:
                             docked_gpu=1075 ; target: 1152?
                             docked_mem=2733 ; up to mariko_emc_max_clock
 
-                    # TODO: no effect with 2.6.2: its hoc-clk binary predates the source's config split and reads only
-                    #   /config/horizon-oc/config.ini, where this is the [A111111111111111] section. The first release
-                    #   shipping the split moves config.ini to settings.ini, kip/current.ini and profiles/ (config.ini.migrated).
                     # The global profile, which the OC Presets package switches: hoc-clk reloads it, no reboot.
                     /config/horizon-oc/profiles/A111111111111111.ini: *balanced
                     /config/horizon-oc/profiles/01007EF00011E000.ini: *performance # Breath of the Wild
                     /config/horizon-oc/profiles/0100F2C0115B6000.ini: *performance # Tears of the Kingdom
                     /config/horizon-oc/profiles/0100FF500E34A000.ini: *performance # Xenoblade Chronicles: Definitive Edition
 
+                    # On a first load, hoc-clk ignores current.ini and takes hoc.kip's values.
+                    /config/horizon-oc/settings.ini:
+                        inline: |
+                            [values]
+                            is_first_load=0
+
                     # hoc.kip's values: the voltages, for every preset. Undervolting lowers the power at any clock.
                     /config/horizon-oc/kip/current.ini:
                         inline: |
                             [values]
-                            ; crc32=0 never matches hoc.kip: hoc-clk writes these values into it at the next boot, then asks for a reboot.
-                            crc32=0
+                            ; A checksum that never matches hoc.kip's: hoc-clk writes these values into it at the next boot, then asks for a
+                            ; reboot. Not 0, which makes it take hoc.kip's values instead. It then puts the real checksum here.
+                            crc32=1
                             ; Without kip_version, hoc-clk takes these for pre-2.4.0 values and raises mariko_gpu_uv by 2.
-                            kip_cust_rev=7
-                            kip_version=262
+                            kip_cust_rev=8
+                            kip_version=270
                             ; RAM. Undervolting it is pointless; raising VDD2 does not raise its max clock.
                             common_emc_mem_volt=1175000
                             mariko_emc_vddq_volt=600000
@@ -255,6 +262,20 @@ targets:
                             g_volt_1459200=2000
                             g_volt_1497600=2000
                             g_volt_1536000=2000
+                            g_volt_1574400=2000
+                            ; hoc.kip's other nonzero values, stock. hoc-clk writes 0 for a key missing here, and hoc.kip refuses to boot, even
+                            ; on Mariko, with erista_cpu_boost_clock at 0. Compare with Source/Atmosphere/stratosphere/loader/source/oc/customize.cpp
+                            ; when updating.
+                            erista_cpu_boost_clock=1785000
+                            erista_cpu_vmin=825
+                            erista_cpu_max_volt=1200
+                            erista_emc_max_clock2=1600000
+                            erista_gpu_vmin=810
+                            g_volt_e_960000=2000
+                            g_volt_e_998400=2000
+                            g_volt_e_1036800=2000
+                            g_volt_e_1075200=2000
+                            debug_verbosity=2
                     /switch/.packages/OC Presets/package.ini:
                         inline: |
                             ;title='OC Presets'
@@ -287,7 +308,7 @@ targets:
                 # - Tears of the Kingdom (0100F2C0115B6000)
                 # - Xenoblade Chronicles: Definitive Edition (0100FF500E34A000)
                 # renovate: datasource=git-refs depName=masagrator/FPSLocker-Warehouse ref=v4
-                github_tree: { repo: masagrator/FPSLocker-Warehouse, commit: b035d96e26a3572f9c34c229c6e10baa64ab28f5, path: "**/{01007EF00011E000,0100F2C0115B6000,0100FF500E34A000}/**" }
+                github_tree: { repo: masagrator/FPSLocker-Warehouse, commit: e49fc956f109227ba470fe3e89a65b0852e9458d, path: "**/{01007EF00011E000,0100F2C0115B6000,0100FF500E34A000}/**" }
                 unpack: /
 
             reversenx-rt:
@@ -307,7 +328,7 @@ targets:
 
             sphaira:
                 # renovate: datasource=github-releases depName=NaGaa95/sphaira
-                github: { repo: NaGaa95/sphaira, tag: 1.1.5, asset: sphaira.zip }
+                github: { repo: NaGaa95/sphaira, tag: 1.1.6, asset: sphaira.zip }
                 unpack: /
                 # sphaira replaces hbmenu: hbl launches /hbmenu.nro. Atmosphère's post has moved the stock one.
                 post: tree:copy("/switch/sphaira/sphaira.nro", "/hbmenu.nro")
