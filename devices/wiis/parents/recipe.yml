@@ -61,16 +61,14 @@ sd:
         usbloader_gx:
             # renovate: datasource=github-releases depName=wiidev/usbloadergx
             github: { repo: wiidev/usbloadergx, tag: v4.0-r1283, asset: usbloadergx_r1283.zip }
-        # No releases: loose files pinned to a commit.
+        # No releases: files pinned to a commit. titles.txt gives the games' names, as Nintendont's own update does.
         nintendont:
+            # renovate: datasource=git-refs depName=FIX94/Nintendont ref=master
+            github_tree: { repo: FIX94/Nintendont, commit: &nintendont 7a183459939653cb7bcf59ab137c2758a9f9fae0, path: 'nintendont/{meta.xml,icon.png,titles.txt}' }
+            folder: nintendont
             files:
                 boot.dol:
-                    # renovate: datasource=git-refs depName=FIX94/Nintendont ref=master
-                    github_file: { repo: FIX94/Nintendont, commit: &nintendont 7a183459939653cb7bcf59ab137c2758a9f9fae0, path: loader/loader.dol }
-                meta.xml:
-                    github_file: { repo: FIX94/Nintendont, commit: *nintendont, path: nintendont/meta.xml }
-                icon.png:
-                    github_file: { repo: FIX94/Nintendont, commit: *nintendont, path: nintendont/icon.png }
+                    github_file: { repo: FIX94/Nintendont, commit: *nintendont, path: loader/loader.dol }
     packages:
         bootmii-files:
             url: https://wii.hacks.guide/assets/files/bootmii_sd_files.zip
@@ -81,17 +79,17 @@ sd:
             packages:
                 # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-US packageName=cover-US
                 covers-us:
-                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-US-2026-12-02.zip
-                    sha256: 2fac8ff8bca0cfdee82c9e7c4802fd287696403e284d6c8560edddc9189fe375
+                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-US-2026-12-23.zip
+                    sha256: f8d56fbbb8608d15ccaa5cf978bba53991f2df4557ce4c8eddfdc254bd0691ea
                     extract: { wii/cover/US/**: /apps/usbloader_gx/images/ }
                 # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-EN packageName=cover-EN
                 covers-en:
-                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-EN-2026-12-02.zip
+                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-EN-2026-12-23.zip
                     sha256: 54aca55ff5c3428025d3153b2c65f052b6a05f513d5499b197e05493117d0050
                     extract: { wii/cover/EN/**: /apps/usbloader_gx/images/ }
                 # renovate: datasource=custom.gametdb-wii-covers depName=GameTDB-Wii-covers-FR packageName=cover-FR
                 covers-fr:
-                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-FR-2026-12-02.zip
+                    url: https://www.gametdb.com/download.php?FTP=GameTDB-wii_cover-FR-2026-12-23.zip
                     sha256: 0e2e29dabc468d8d82f9763caf078421b210bdb8f7b5dd8a8c615d1b8e616bc0
                     extract: { wii/cover/FR/**: /apps/usbloader_gx/images/ }
                 # PAL GC Zelda MasterQuest

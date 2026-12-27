@@ -89,6 +89,7 @@
 !devices/wiis/*/rvloader-defaults/
 !devices/wiis/*/brawl-settings/
 !devices/wiis/*/brawl-settings/*
+!devices/wiis/*/brawl-settings/project+-launcher/*
 !devices/wiis/*/rvloader-defaults/*
 
 !domains/
