@@ -3,4 +3,4 @@ WIIFORM_CACHE = "{{ config_root }}/.cache/wiiform"
 
 [tools]
 'github:vic1707/wit-releases' = "3.05a"
-fzf = "0.76.0"
+fzf = "0.77.0"
