@@ -22,7 +22,7 @@ envsubst = "1.4.3"
 grype = "0.124.0"
 jq = "1.8.2"
 "pypi:goopdl" = { version = "2.0.5", uvx = true }
-"github:vic1707/parmentier" = { version = "0.1.0", bin = "parm" }
+"github:vic1707/parmentier" = { version = "0.2.0", bin = "parm" }
 python = "3.15.3"
 rg = "16.0.0"
 shellcheck = "0.12.0"

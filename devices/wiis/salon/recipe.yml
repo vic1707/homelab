@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/vic1707/wiiform/refs/tags/v2.0.0/docs/wiiform.recipe.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/vic1707/wiiform/refs/tags/v2.1.0/docs/wiiform.recipe.schema.json
 nand:
     menu: 4.3E
     wifi:
@@ -187,19 +187,10 @@ usb:
                 '*/apps/RVLoader/**': /apps/RVLoader/
                 '*/rvloader/**': /rvloader/
                 '*/LCDDriver.bit': /
-        ## Custom default configs
-        default-chan:
-            path: ./rvloader-defaults/chan.cfg
-            to: /rvloader/defaults/chan.cfg
-        default-vc:
-            path: ./rvloader-defaults/vc.cfg
-            to: /rvloader/defaults/vc.cfg
-        default-gc:
-            path: ./rvloader-defaults/gc.cfg
-            to: /rvloader/defaults/gc.cfg
-        default-wii:
-            path: ./rvloader-defaults/wii.cfg
-            to: /rvloader/defaults/wii.cfg
+        ## Custom default configs: every file of the folder
+        rvloader-defaults:
+            path: ./rvloader-defaults/
+            unpack: /rvloader/defaults
     rvloader:
         games:
             # Melee variants use Native SI; Nintendont's exit combo is unavailable for them.
