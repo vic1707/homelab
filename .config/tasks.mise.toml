@@ -13,6 +13,9 @@ shfmt = "shfmt -d --apply-ignore -s -bn -ci -sr -kp ."
 
 typos = "typos -c .config/.typos.toml"
 
+# Seals a sops recipe's secrets written in clear, keeping the rest of its text as is.
+sops-seal = { run = ".config/sops-seal.py", raw = true }
+
 zizmor = "zizmor ."
 
 

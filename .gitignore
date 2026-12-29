@@ -9,6 +9,7 @@
 !.config/.typos.toml
 !.config/inventory.yml
 !.config/requirements.yml
+!.config/sops-seal.py
 !.config/tasks.mise.toml
 !.config/filter_plugins/
 !.config/filter_plugins/*.py
