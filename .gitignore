@@ -79,8 +79,8 @@
 !devices/switch/parmentier.lock
 !devices/wiis/*/
 !devices/wiis/build.sh
-!devices/wiis/mods.toml
 !devices/wiis/.scripts/*.sh
+!devices/wiis/mods.toml
 !devices/wiis/*/seed.yml
 !devices/wiis/.unused/*.seed.yml
 !devices/wiis/recipe.yml
