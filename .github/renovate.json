@@ -6,29 +6,14 @@
 	"customManagers": [
 		{
 			"customType": "regex",
-			"description": "Annotated device versions, GitHub asset tags and versioned download URLs",
+			"description": "Annotated versions, `# renovate: datasource=… depName=…`: above the line holding the version (packageName=, depType=, versioning=, extractVersion= optional), above a GitHub commit pin with ref= (git-refs: a branch's latest commit) or tag= (github-tags: a release tag's commit), or holding it itself with version= (digest= flags any change)",
 			"managerFilePatterns": ["devices/**/*.{env,sh,toml,yaml,yml}"],
 			"matchStrings": [
-				"(?m)^[ \\t]*# renovate: datasource=(?<datasource>[\\w.-]+) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?(?: depType=(?<depType>\\S+))?(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>[^\\r\\n]+?))?[ \\t]*\\r?\\n[ \\t]*(?:-[ \\t]+)?(?:github: (?:&[\\w-]+ )?\\{ repo: [^,\\r\\n]+, tag: |url: https://(?:raw\\.githubusercontent\\.com/[^/\\s]+/[^/\\s]+/|www\\.gametdb\\.com/download\\.php\\?FTP=GameTDB-wii_cover(?:3D)?-[A-Z]{2}-)|[\\w-]+[ \\t]*[:=][ \\t]*)[\"']?(?<currentValue>[\\w.+-]+?)(?:[\"',/# \\t]|\\.zip|\\r?$)[^\\r\\n]*"
-			]
-		},
-		{
-			"customType": "regex",
-			"description": "Annotated GitHub commit pins (github_file and github_tree) in TOML, Wii recipes and Switch settings",
-			"managerFilePatterns": ["devices/miscs.toml", "devices/wiis/*/recipe.yml", "devices/switch/recipe.parmentier.yml"],
-			"matchStrings": [
-				"(?m)^[ \\t]*# renovate: datasource=git-refs depName=(?<depName>[\\w.-]+/[\\w.-]+) ref=(?<currentValue>\\S+)[ \\t]*\\r?\\n[ \\t]*(?:version[ \\t]*=[ \\t]*\"|(?:-[ \\t]+)?github_(?:file|tree):[ \\t]*\\{[ \\t]*repo:[ \\t]*[\\w.-]+/[\\w.-]+,[ \\t]*commit:[ \\t]*(?:&[\\w-]+[ \\t]+)?)(?<currentDigest>[a-f0-9]{40})[ \\t]*[\",]"
-			],
-			"packageNameTemplate": "https://github.com/{{{depName}}}",
-			"datasourceTemplate": "git-refs"
-		},
-		{
-			"customType": "regex",
-			"description": "Versions annotated in the comment itself, for downloads whose URL holds no version (digest= flags any change)",
-			"managerFilePatterns": ["devices/wiis/*/recipe.yml"],
-			"matchStrings": [
+				"(?m)^[ \\t]*# renovate: datasource=(?<datasource>[\\w.-]+) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?(?: depType=(?<depType>\\S+))?(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>[^\\r\\n]+?))?[ \\t]*\\r?\\n[ \\t]*(?:-[ \\t]+)?(?:github: (?:&[\\w-]+ )?\\{ repo: [^,\\r\\n]+, tag: |url: https://(?:raw\\.githubusercontent\\.com/[^/\\s]+/[^/\\s]+/|www\\.gametdb\\.com/download\\.php\\?FTP=GameTDB-wii_cover(?:3D)?-[A-Z]{2}-)|[\\w-]+[ \\t]*[:=][ \\t]*)[\"']?(?<currentValue>[\\w.+-]+?)(?:[\"',/# \\t]|\\.zip|\\r?$)[^\\r\\n]*",
+				"(?m)^[ \\t]*# renovate: datasource=(?<datasource>git-refs|github-tags) depName=(?<depName>[\\w.-]+/[\\w.-]+) (?:ref|tag)=(?<currentValue>\\S+)[ \\t]*\\r?\\n[ \\t]*(?:version[ \\t]*=[ \\t]*\"|(?:-[ \\t]+)?github_(?:file|tree):[ \\t]*\\{[ \\t]*repo:[ \\t]*[\\w.-]+/[\\w.-]+,[ \\t]*commit:[ \\t]*(?:&[\\w-]+[ \\t]+)?)(?<currentDigest>[a-f0-9]{40})[ \\t]*[\",]",
 				"(?m)^[ \\t]*# renovate: datasource=(?<datasource>[\\w.-]+) depName=(?<depName>\\S+) version=(?<currentValue>\\S+)(?: digest=(?<currentDigest>\\S+))?[ \\t]*$"
-			]
+			],
+			"packageNameTemplate": "{{#if packageName}}{{{packageName}}}{{else if (equals datasource 'git-refs')}}https://github.com/{{{depName}}}{{else}}{{{depName}}}{{/if}}"
 		}
 	],
 	"customDatasources": {
