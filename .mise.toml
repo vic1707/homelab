@@ -8,6 +8,7 @@ SOPS_CONFIG = "{{ config_root }}/.config/.sops.yml"
 # TODO: enable only for a certain playbook (required by lookup purelymail ownership code because macos bug)
 OBJC_DISABLE_INITIALIZE_FORK_SAFETY = "YES"
 WIIFORM_CACHE = "{{ config_root }}/.cache/wiiform"
+PARMENTIER_CACHE = "{{ config_root }}/.cache/parmentier"
 
 [task_config]
 dir = "{{ config_root }}"
@@ -22,6 +23,7 @@ dockle = "0.4.15"
 envsubst = "1.4.3"
 fzf = "0.77.0"
 "github:vic1707/wit-releases" = "3.05a"
+"github:vic1707/dolphin-tool" = "2612"
 grype = "0.124.0"
 jq = "1.8.2"
 "pypi:goopdl" = { version = "2.0.5", uvx = true }
