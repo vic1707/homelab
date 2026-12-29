@@ -1,6 +1,7 @@
-# Release: ansible-playbook devices/openwrt-sysupgrade.playbook.yml -e openwrt_device=bacon -e openwrt_version=25.12.5
-# Local: ansible-playbook devices/openwrt-sysupgrade.playbook.yml -e openwrt_device=bacon -e openwrt_local_file=build/bacon.bin
-# Reset: add -e openwrt_factory_reset=true
+# Run through mise run openwrt:upgrade DEVICE [--local] [--reset]: the release of the version in
+# devices/DEVICE/openwrt.env, or openwrt:build's image. By hand:
+#   ansible-playbook .openwrt-base/sysupgrade.playbook.yml -e openwrt_device=bacon -e openwrt_version=25.12.5
+#   (or -e openwrt_local_file=devices/bacon/bin/bacon-openwrt-25.12.5-sysupgrade.bin; reset: -e openwrt_factory_reset=true)
 ---
 - name: Upgrade an OpenWrt device
   hosts: "{{ openwrt_device | default('nobody') }}"

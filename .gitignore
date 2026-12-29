@@ -11,6 +11,9 @@
 !.config/requirements.yml
 !.config/sops-seal.py
 !.config/tasks.mise.toml
+!.config/tasks/
+!.config/tasks/*/
+!.config/tasks/*/*
 !.config/filter_plugins/
 !.config/filter_plugins/*.py
 
@@ -23,6 +26,7 @@
 
 !.openwrt-base/
 !.openwrt-base/build.sh
+!.openwrt-base/sysupgrade.playbook.yml
 !.openwrt-base/expand-root.sh.inc
 !.openwrt-base/*/
 !.openwrt-base/*/preset.env
@@ -61,7 +65,6 @@
 !devices/*/settings.yml
 !devices/*/README.md
 !devices/*/*.playbook.yml
-!devices/openwrt-sysupgrade.playbook.yml
 !devices/*/tasks/
 !devices/*/tasks/**
 !devices/*/templates/
@@ -80,7 +83,6 @@
 !devices/switch/parmentier.lock
 !devices/wiis/*/
 !devices/wiis/build.sh
-!devices/wiis/.scripts/*.sh
 !devices/wiis/mods.toml
 !devices/wiis/*/seed.yml
 !devices/wiis/.unused/*.seed.yml

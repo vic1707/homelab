@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+#MISE description="Pick files below a folder in fzf, as a tree; prints their paths"
+#USAGE arg "<base>" help="The folder to pick from (the games library)"
+#USAGE arg "[ext]" var=#true help="Extensions to list (.gba ...), else $GAMES_EXT's"
+"""Picks files below a folder in fzf, as a tree, and prints their paths (relative to it).
+
+    mise run games:pick BASE [EXT...]    EXT: the extensions to list (.gba ...), else $GAMES_EXT's
+
+Tab selects (a folder: everything below it), right and left open and fold a folder, typing
+searches every file by its path, Enter prints the selection (the line under the cursor if none).
+Left out: dotfiles, and folders named as one of $GAMES_SKIP (default __SOURCES, ROM hacks'
+clean bases). $GAMES_FREE (bytes), if set, is shown against the selection's size.
+"""
+
+import json
+import os
+import shlex
+import subprocess
+import sys
+import tempfile
+from pathlib import Path, PurePosixPath
+
+SELF = f"{shlex.quote(sys.executable)} {shlex.quote(os.path.abspath(__file__))}"
+
+
+def human(size: int) -> str:
+    return f"{size / 2**30:.1f} GiB" if size >= 2**30 else f"{-(-size // 2**20)} MiB"
+
+
+def scan(base: Path, extensions: set[str], skip: set[str]) -> dict[str, int]:
+    """The files to list: {relative path: size}."""
+    files = {}
+    for folder, dirs, names in os.walk(base):
+        dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d.lower() not in skip)
+        for name in sorted(names):
+            if not name.startswith(".") and PurePosixPath(name).suffix.lower() in extensions:
+                path = Path(folder, name)
+                files[str(path.relative_to(base))] = path.stat().st_size
+    return files
+
+
+def below(state: dict, node: str) -> list[str]:
+    """A node's files: itself, or everything below a folder."""
+    return [f for f in state["files"] if f == node or f.startswith(node + "/")]
+
+
+def render(state: dict, query: str) -> str:
+    """fzf's lines, `node<TAB>display`: the tree, or every file by its path while searching."""
+    sel, files = set(state["sel"]), state["files"]
+
+    def mark(nodes: list[str]) -> str:
+        picked = sum(n in sel for n in nodes)
+        return "[x]" if picked == len(nodes) else "[-]" if picked else "[ ]"
+
+    if query:
+        return "\n".join(f"{f}\t{mark([f])} {f}  {human(size)}" for f, size in files.items())
+    lines, shown = [], set()
+    for f in files:
+        parts = f.split("/")
+        for depth in range(1, len(parts)):
+            folder = "/".join(parts[:depth])
+            if folder not in shown:
+                shown.add(folder)
+                if depth == 1 or "/".join(parts[: depth - 1]) in state["open"]:
+                    nodes = below(state, folder)
+                    arrow = "▾" if folder in state["open"] else "▸"
+                    size = human(sum(files[n] for n in nodes))
+                    lines.append(f"{folder}\t{'  ' * (depth - 1)}{arrow} {mark(nodes)} {parts[depth - 1]}/  ({len(nodes)}, {size})")
+        if len(parts) == 1 or "/".join(parts[:-1]) in state["open"]:
+            lines.append(f"{f}\t{'  ' * (len(parts) - 1)}  {mark([f])} {parts[-1]}  {human(files[f])}")
+    return "\n".join(lines)
+
+
+def header(state: dict) -> str:
+    total = sum(state["files"][f] for f in state["sel"])
+    free = os.environ.get("GAMES_FREE")
+    room = f", {human(int(free))} free{'   TOO MUCH' if total > int(free) else ''}" if free else ""
+    return (f"Tab: select   →/←: open/fold   type: search   Enter: done   Esc: cancel\n"
+            f"{len(state['sel'])} selected, {human(total)}{room}")
+
+
+def act(command: str, path: Path, node: str) -> None:
+    """A key's action on the state file."""
+    state = json.loads(path.read_text())
+    sel, opened = set(state["sel"]), set(state["open"])
+    if command == "toggle":
+        nodes = set(below(state, node))
+        sel = sel - nodes if sel >= nodes else sel | nodes
+    elif command == "ensure" and not sel:
+        sel = set(below(state, node))
+    elif command == "open" and node not in state["files"]:
+        opened.add(node)
+    elif command == "fold":
+        folder = node if node in opened else node.rpartition("/")[0]
+        opened = {o for o in opened if o != folder and not o.startswith(folder + "/")}
+    state["sel"], state["open"] = [f for f in state["files"] if f in sel], sorted(opened)
+    path.write_text(json.dumps(state))
+
+
+def main() -> None:
+    match sys.argv[1:2]:
+        case ["--render"]:
+            print(render(json.loads(Path(sys.argv[2]).read_text()), " ".join(sys.argv[3:])))
+            return
+        case ["--header"]:
+            print(header(json.loads(Path(sys.argv[2]).read_text())))
+            return
+        case ["--act"]:
+            act(sys.argv[2], Path(sys.argv[3]), sys.argv[4])
+            return
+
+    assert len(sys.argv) >= 2, __doc__
+    base = Path(sys.argv[1])
+    assert base.is_dir(), f"not found: {base}"
+    extensions = {e.lower() for e in sys.argv[2:] or os.environ.get("GAMES_EXT", "").split()}
+    assert extensions, "no extensions: give some, or set GAMES_EXT"
+    skip = {s.lower() for s in os.environ.get("GAMES_SKIP", "__SOURCES").split()}
+    files = scan(base, extensions, skip)
+    assert files, f"no {' '.join(sorted(extensions))} file below {base}"
+
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"files": files, "open": [], "sel": []}, f)
+    state = shlex.quote(f.name)
+    redraw = f"reload-sync({SELF} --render {state} {{q}})+transform-header({SELF} --header {state})"
+    command = [
+        "fzf", "--layout=reverse", "--delimiter=\t", "--with-nth=2", "--id-nth=1", "--track",
+        f"--bind=start:transform-header({SELF} --header {state})",
+        f"--bind=change:reload({SELF} --render {state} {{q}})",
+        f"--bind=tab:execute-silent({SELF} --act toggle {state} {{1}})+down+{redraw}",
+        f"--bind=right:execute-silent({SELF} --act open {state} {{1}})+{redraw}",
+        f"--bind=left:execute-silent({SELF} --act fold {state} {{1}})+{redraw}",
+        f"--bind=enter:execute-silent({SELF} --act ensure {state} {{1}})+accept",
+    ]
+    try:
+        tree = render(json.loads(Path(f.name).read_text()), "")
+        result = subprocess.run(command, input=tree, text=True, stdout=subprocess.DEVNULL, check=False)
+        if result.returncode == 0:
+            print("\n".join(json.loads(Path(f.name).read_text())["sel"]))
+    finally:
+        os.unlink(f.name)
+    sys.exit(result.returncode)
+
+
+if __name__ == "__main__":
+    main()

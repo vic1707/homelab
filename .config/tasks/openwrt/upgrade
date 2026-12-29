@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#MISE description="Sysupgrade an OpenWrt device to the version in its openwrt.env"
+#USAGE arg "<device>" help="A folder of devices/ with an openwrt.env (bacon, fedex)"
+#USAGE flag "--local" help="Flash openwrt:build's image instead of the GitHub release's"
+#USAGE flag "--reset" help="Factory reset: drop the device's settings"
+# The version is openwrt.env's OPENWRT_VERSION, the one Renovate bumps (its merge builds the release).
+set -euo pipefail
+device=${1:?usage: openwrt:upgrade DEVICE [--local] [--reset]}
+env=devices/${device}/openwrt.env
+if [[ ! -f ${env} ]]; then
+	echo "no ${env}" >&2
+	exit 1
+fi
+version=$(sed -n 's/^OPENWRT_VERSION=//p' "${env}")
+if [[ -z ${version} ]]; then
+	echo "no OPENWRT_VERSION in ${env}" >&2
+	exit 1
+fi
+
+set -- -e "openwrt_device=${device}" -e "openwrt_version=${version}"
+if [[ ${usage_local:-false} == true ]]; then
+	image=$(find "devices/${device}/bin" -name "${device}-openwrt-${version}-*" -type f 2> /dev/null | head -n 1 || true)
+	if [[ -z ${image} ]]; then
+		echo "no ${version} image in devices/${device}/bin: mise run openwrt:build ${device}" >&2
+		exit 1
+	fi
+	set -- "$@" -e "openwrt_local_file=${image}"
+fi
+if [[ ${usage_reset:-false} == true ]]; then
+	set -- "$@" -e openwrt_factory_reset=true
+fi
+exec ansible-playbook .openwrt-base/sysupgrade.playbook.yml "$@"

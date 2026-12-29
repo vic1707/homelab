@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+#MISE description="Pick GameCube, Wii and VC games from the library and copy them to a Wii loader drive"
+#USAGE arg "<source>" help="The games library"
+#USAGE arg "<drive>" help="The loader drive, e.g. /Volumes/RVLOADER"
+# Copies GameCube, Wii and Virtual Console games picked from the library (games:pick) to a
+# loader drive (RVLoader, USB Loader GX, Nintendont), in formats a Wii reads. Games already there
+# are skipped.
+#   mise run games:wii-pick SOURCE DRIVE      (e.g. /Volumes/RVLOADER)
+#
+#   GameCube disc  ->  games/<Folder>/game.iso (disc2.iso for disc 2)
+#   Wii disc       ->  wbfs/<Folder>/<ID6>.wbfs, in 4 GB parts for FAT32
+#   VC .wad        ->  vc/<Folder>/<file>.wad (stock RVLoader only reads vc/ itself)
+#
+# <Folder> is the name of the folder holding the game in SOURCE ("Title [ID6]", as USB Loader GX
+# wants it; " [ID6]" is added if missing); a game straight in a system's folder goes by its own
+# name. The console, the ID and the disc number come from the disc's header. RVZ goes through an
+# ISO (dolphin-tool) made on this Mac, WBFS is made by wit. The sizes fzf shows are the library's:
+# an RVZ grows to its ISO's size.
+set -euo pipefail
+shopt -s nocasematch # .RVZ as .rvz
+here=$(dirname "$0")
+source=${1:?usage: games:wii-pick SOURCE DRIVE}
+drive=${2:?usage: games:wii-pick SOURCE DRIVE}
+if [[ ! -d ${drive} ]]; then
+	echo "not found: ${drive}" >&2
+	exit 1
+fi
+
+: "${GAMES_EXT:=.rvz .iso .gcm .wbfs .wad}"
+export GAMES_EXT
+
+mkdir -p "${here}/../../../.cache"
+tmp=$(mktemp -d "${here}/../../../.cache/games.XXXXXX")
+trap 'rm -rf "$tmp"' EXIT
+
+# Copies $1 to $2: beside it first, then renamed, so that a copy cut short is never a game. A split
+# WBFS's other parts (.wbf1, ...) go first.
+put() {
+	mkdir -p "${2%/*}"
+	for part in "${1%.*}".wbf[0-9]*; do
+		if [[ -e ${part} ]]; then cp "${part}" "${2%/*}/"; fi
+	done
+	cp "$1" "$2.partial"
+	mv "$2.partial" "$2"
+}
+
+free=$(df -k "${drive}")
+free=$(awk 'END { print $4 * 1024 }' <<< "${free}")
+GAMES_FREE=${free} "${here}/pick" "${source}" | while IFS= read -r path; do
+	file=${source}/${path}
+	folder=${path%/*}
+	folder=${folder##*/}
+	[[ ${path} == */*/* ]] || folder=$(basename "${path%.*}")
+
+	if [[ ${path} == *.wad ]]; then
+		to=${drive}/vc/${folder}/${path##*/}
+		if [[ -e ${to} ]]; then
+			echo "already there: ${to#"${drive}"/}" >&2
+			continue
+		fi
+		echo "${path} -> ${to#"${drive}"/}" >&2
+		put "${file}" "${to}"
+		continue
+	fi
+
+	# The disc's header (ID6, disc number, magic): RVZ keeps a copy at 0x58, WBFS at 0x200.
+	head=$(xxd -p -l 640 -c 0 "${file}")
+	case ${head:0:8} in
+		52565a01) header=${head:176:256} ;;
+		57424653) header=${head:1024:256} ;;
+		*) header=${head:0:256} ;;
+	esac
+	id6=$(xxd -r -p <<< "${header:0:12}")
+	if [[ ! ${id6} =~ ^[A-Z0-9]{6}$ ]]; then
+		echo "no game ID in ${path}" >&2
+		exit 1
+	fi
+	[[ ${folder} == *"[${id6}]"* ]] || folder="${folder} [${id6}]"
+
+	if [[ ${header:48:8} == 5d1c9ea3 ]]; then
+		to=${drive}/wbfs/${folder}/${id6}.wbfs
+	elif [[ ${header:56:8} == c2339f3d ]]; then
+		to=${drive}/games/${folder}/$([[ ${header:12:2} == 00 ]] && echo game || echo disc2).iso
+	else
+		echo "neither a GameCube nor a Wii disc: ${path}" >&2
+		exit 1
+	fi
+	if [[ -e ${to} ]]; then
+		echo "already there: ${to#"${drive}"/}" >&2
+		continue
+	fi
+	echo "${path} -> ${to#"${drive}"/}" >&2
+
+	iso=${file}
+	if [[ ${path} == *.rvz ]]; then
+		iso=${tmp}/disc.iso
+		dolphin-tool convert -f iso -i "${file}" -o "${iso}" < /dev/null
+	fi
+	if [[ ${to} == */games/* ]]; then
+		put "${iso}" "${to}"
+	else
+		wit copy --wbfs --split --quiet -- "${iso}" "${tmp}/${id6}.wbfs" < /dev/null
+		put "${tmp}/${id6}.wbfs" "${to}"
+	fi
+	rm -f "${tmp:?}"/*
+done

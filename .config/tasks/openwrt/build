@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Build a device's OpenWrt image locally (podman), into devices/DEVICE/bin"
+#USAGE arg "<device>" help="A folder of devices/ with an openwrt.env (bacon, fedex)"
+set -euo pipefail
+exec .openwrt-base/build.sh "devices/${1:?usage: openwrt:build DEVICE}/openwrt.env"

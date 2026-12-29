@@ -12,7 +12,7 @@ PARMENTIER_CACHE = "{{ config_root }}/.cache/parmentier"
 
 [task_config]
 dir = "{{ config_root }}"
-includes = [".config/tasks.mise.toml"]
+includes = [".config/tasks.mise.toml", ".config/tasks"]
 
 [tools]
 "github:kjanat/actionlint" = "1.17.1"
