@@ -7,6 +7,8 @@ SOPS_AGE_KEY_FILE = "{{ config_root }}/.age-keys/master.age"
 SOPS_CONFIG = "{{ config_root }}/.config/.sops.yml"
 # TODO: enable only for a certain playbook (required by lookup purelymail ownership code because macos bug)
 OBJC_DISABLE_INITIALIZE_FORK_SAFETY = "YES"
+# gh's login, for tools reaching GitHub's API (mise, parm)
+GITHUB_TOKEN = { value = "{{ exec(command='gh auth token 2>/dev/null || true') }}", tools = true }
 WIIFORM_CACHE = "{{ config_root }}/.cache/wiiform"
 PARMENTIER_CACHE = "{{ config_root }}/.cache/parmentier"
 
@@ -22,6 +24,7 @@ dive = "0.13.1"
 dockle = "0.4.15"
 envsubst = "1.4.3"
 fzf = "0.77.0"
+gh = "2.103.3"
 "github:vic1707/wit-releases" = "3.05a"
 "github:vic1707/dolphin-tool" = "2612"
 grype = "0.124.0"
