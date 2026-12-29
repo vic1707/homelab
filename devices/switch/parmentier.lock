@@ -163,6 +163,15 @@ resolved_asset = "Lockpick_RCM_Pro-2.2.0.zip"
 url = "https://github.com/sthetix/Lockpick_RCM_Pro/releases/download/2.2.0/Lockpick_RCM_Pro-2.2.0.zip"
 sha256 = "41011c1d018ca359dca6bd52b460cf5e52fb38d574b028958b876967cb13f577"
 
+[[recipe."recipe.parmentier.yml".github]]
+repo = "suchmememanyskill/TegraExplorer"
+tag = "4.2.0"
+asset = "TegraExplorer.bin"
+resolved_tag = "4.2.0"
+resolved_asset = "TegraExplorer.bin"
+url = "https://github.com/suchmememanyskill/TegraExplorer/releases/download/4.2.0/TegraExplorer.bin"
+sha256 = "d41481cfee1f719c68e95fd2bd9a49360e4111721763faae986ec79878fce0ca"
+
 [[recipe."recipe.parmentier.yml".github_file]]
 repo = "DaDev123/Rando-Releases"
 commit = "82de442664409da85af49b3959a61cd5a23ad6dc"
