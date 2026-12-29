@@ -1,0 +1,8 @@
+{
+	"id": "com.limelight",
+	"url": "https://github.com/moonlight-stream/moonlight-android",
+	"author": "Cameron Gutman",
+	"name": "Moonlight",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"versionExtractionRegEx\":\"/*v(\\\\d+\\\\.\\\\d+)*\",\"matchGroupToUse\":\"$0\",\"versionDetection\":true,\"apkFilterRegEx\":\"app-nonRoot-release.apk\"}"
+}

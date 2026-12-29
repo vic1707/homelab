@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!-- PC: ES-DE's windows system (resources/systems/android/es_systems.xml) with the Steam games and
+     the Android ports of PC games, in one list. ES-DE starts a system's games with one command, not
+     by extension, so the first is DroidDeck's, for the many files it writes here (Games › Frontend
+     files): <name>.steam, holding the game's id (sent as a string: ids of games added to Steam are
+     64-bit). The few others set theirs in the seeded gamelist (gamelists/windows): Winlator's .desktop
+     shortcuts, Android apps' .app files (a package name). Its theme is windows': pc's is IBM's. -->
+<systemList>
+    <system>
+        <name>windows</name>
+        <fullname>PC</fullname>
+        <path>%ROMPATH%/windows</path>
+        <extension>.app .APP .desktop .steam</extension>
+        <command label="DroidDeck (Standalone)">%EMULATOR_DROIDDECK% %ACTION%=com.droiddeck.launcher.LAUNCH_GAME %EXTRA_game_source%=STEAM %EXTRA_app_id%=%INJECT%=%ROM%</command>
+        <command label="Winlator Cmod (Standalone)">%EMULATOR_WINLATOR-CMOD% %ACTIVITY_CLEAR_TASK% %ACTIVITY_CLEAR_TOP% %EXTRA_shortcut_path%=%ROM%</command>
+        <command label="Android App">%ANDROIDAPP%=%FILEINJECT%</command>
+        <command label="GameNative (Standalone)">%EMULATOR_GAMENATIVE% %ACTION%=app.gamenative.LAUNCH_GAME %EXTRA_game_source%=STEAM %EXTRAINTEGER_app_id%=%INJECT%=%ROM%</command>
+        <command label="Winlator (Standalone)">%EMULATOR_WINLATOR-GLIBC% %ACTIVITY_CLEAR_TASK% %ACTIVITY_CLEAR_TOP% %EXTRA_shortcut_path%=%ROM%</command>
+        <platform>pcwindows</platform>
+        <theme>windows</theme>
+    </system>
+    <!-- ES-DE's switch system, Eden first, without Peanuts Native's builds: ES-DE starts a system's
+         games with one command, not by extension, so they get a system of their own, below. -->
+    <system>
+        <name>switch</name>
+        <fullname>Nintendo Switch</fullname>
+        <path>%ROMPATH%/switch</path>
+        <extension>.nca .NCA .nro .NRO .nso .NSO .nsp .NSP .xci .XCI</extension>
+        <command label="Eden (Standalone)">%EMULATOR_EDEN% %ACTION%=android.nfc.action.TECH_DISCOVERED %DATA%=%ROMPROVIDER%</command>
+        <command label="Eden Nightly (Standalone)">%EMULATOR_EDEN-NIGHTLY% %ACTION%=android.nfc.action.TECH_DISCOVERED %DATA%=%ROMPROVIDER%</command>
+        <command label="Kenji-NX (Standalone)">%EMULATOR_KENJI-NX% %ACTION%=org.kenjinx.android.LAUNCH_GAME %EXTRA_bootPath%=%ROMSAF%</command>
+        <command label="Skyline (Standalone)">%EMULATOR_SKYLINE% %ACTION%=android.intent.action.VIEW %DATA%=%ROMPROVIDER%</command>
+        <platform>switch</platform>
+        <theme>switch</theme>
+    </system>
+    <!-- Peanuts Native's builds: <name> [<ID>].nutshell entries it writes beside the dumps (Settings ›
+         Library › Add folder › Frontend), so the Switch system's folder, whose list leaves them out.
+         Its command is the path form of its docs (peanuts-docs/players/LAUNCHERS.md), which needs no
+         folder grant. -->
+    <system>
+        <name>switchnative</name>
+        <fullname>Nintendo Switch (Peanuts Native)</fullname>
+        <path>%ROMPATH%/switch</path>
+        <extension>.nutshell .NUTSHELL .nup .NUP</extension>
+        <command label="Peanuts Native (Standalone)">%EMULATOR_PEANUTS-NATIVE% %EXTRA_game%=%ROM%</command>
+        <platform>switch</platform>
+        <theme>switch</theme>
+    </system>
+</systemList>

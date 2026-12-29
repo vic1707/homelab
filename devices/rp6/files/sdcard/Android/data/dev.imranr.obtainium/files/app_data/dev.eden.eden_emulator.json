@@ -1,0 +1,9 @@
+{
+	"id": "dev.eden.eden_emulator",
+	"url": "https://git.eden-emu.dev/eden-emu/eden",
+	"author": "eden-emu",
+	"name": "Eden",
+	"overrideSource": "Codeberg",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"apkFilterRegEx\":\"-standard\\\\.apk$\"}"
+}

@@ -1,0 +1,252 @@
+#!/usr/bin/env bash
+#MISE description="Pick games from the library and copy them to the RP6 (over adb, or to its microSD)"
+#USAGE arg "<source>" help="The games library"
+#USAGE arg "[dir]" help="The microSD's ROMs folder on this Mac (much faster), else adb to settings.yml's games folder"
+# Copies games picked from the library (games:pick) to the RP6: <system>/<file>, in
+# devices/rp6/settings.yml's games folder over adb, or in DIR (a microSD's ROMs folder on this
+# Mac: much faster). Games already there aren't listed. Switch updates and DLC go to switch-addons/,
+# Eden's external content folder (its config.ini, in the recipe): pick the one update each game
+# should run with.
+#   mise run games:rp6-pick SOURCE [DIR]
+set -euo pipefail
+shopt -s inherit_errexit
+here=$(dirname "$0")
+source=${1:?usage: games:rp6-pick SOURCE [DIR]}
+dir=${2:-}
+
+# What ES-DE runs, but archives (the library's are patches) and .cia (Azahar installs them). Arcade
+# sets are .zip files, listed in the library's arcade folders only (system() below). A .cue takes
+# the tracks it names along (copy() below); they aren't listed themselves.
+: "${GAMES_EXT:=.gb .gbc .gba .nes .sfc .smc .z64 .n64 .v64 .nds .3ds .cci .zcci .nsp .xci .rvz .iso .wbfs .wad .sms .gen .chd .cue}"
+: "${GAMES_ARCADE:=Arcade:SNK - NeoGeo:Capcom - CPS1:Capcom - CPS2:Capcom - CPS3:Sega - Naomi:Sammy - Atomiswave}"
+export GAMES_EXT GAMES_ARCADE
+
+# The library's top folders as ES-DE's systems, its own names passing as is: for the files that
+# don't tell their system (PlayStation discs, arcade sets...).
+system() {
+	case $1 in
+		'Nintendo - 3DS') echo n3ds ;;
+		'Nintendo - 64') echo n64 ;;
+		'Nintendo - DS') echo nds ;;
+		'Nintendo - GameBoy') echo gb ;;
+		'Nintendo - GameBoy Advance') echo gba ;;
+		'Nintendo - Gamecube') echo gc ;;
+		'Nintendo - NES') echo nes ;;
+		'Nintendo - SNES') echo snes ;;
+		'Nintendo - Switch') echo switch ;;
+		'Nintendo - Wii' | 'Nintendo - Wii Virtual Console') echo wii ;;
+		'Sega - Master System') echo mastersystem ;;
+		'Sega - MegaDrive') echo megadrive ;;
+		'Arcade') echo arcade ;;
+		'SNK - NeoGeo') echo neogeo ;;
+		'SNK - NeoGeo CD') echo neogeocd ;;
+		'Capcom - CPS1') echo cps1 ;;
+		'Capcom - CPS2') echo cps2 ;;
+		'Capcom - CPS3') echo cps3 ;;
+		'Sega - Naomi') echo naomi ;;
+		'Sammy - Atomiswave') echo atomiswave ;;
+		'Sony - PS1') echo psx ;;
+		'Sony - PS2') echo ps2 ;;
+		'Sony - PS3') echo ps3 ;;
+		*) echo "$1" ;;
+	esac
+}
+
+# A Switch file's title ID: in its name ([0100...]), else in an NSP's ticket (<title ID><key
+# generation>.tik in its file table, which needs no key). None for a file without either.
+switch_id() {
+	if [[ ${1##*/} =~ \[(01[0-9A-Fa-f]{14})\] ]]; then
+		echo "${BASH_REMATCH[1]}"
+		return
+	fi
+	python3 - "$1" <<- 'EOF'
+		import struct, sys
+		with open(sys.argv[1], "rb") as f:
+		    head = f.read(16)
+		    if head[:4] != b"PFS0":
+		        sys.exit()
+		    count, size = struct.unpack("<II", head[4:12])
+		    entries, names = f.read(24 * count), f.read(size)
+		for i in range(count):
+		    start = struct.unpack("<I", entries[24 * i + 16:24 * i + 20])[0]
+		    name = names[start:names.index(b"\0", start)].decode()
+		    if name.endswith(".tik"):
+		        print(name[:16])
+		        break
+	EOF
+}
+
+# A name as Android keeps it: composed (NFC). macOS hands out accented names of an exFAT drive
+# decomposed (NFD), which an Android app looking the name up composed wouldn't find.
+nfc() {
+	iconv -f UTF-8-MAC -t UTF-8 <<< "$1"
+}
+
+# A name the microSD (exFAT) takes: its forbidden characters replaced, ':' (a date's) by '-'.
+fat() {
+	local name=${1//:/-}
+	echo "${name//[\"*?<>|\\]/_}"
+}
+
+# Where a picked file goes: <system>/<name>, the system told by the file itself: its extension, a
+# disc's header (GameCube or Wii, as games:wii-pick reads it), a Switch title ID's low bits (a game
+# ends in 000, its update in 800, a DLC has 1000). The library's folder only for the rest. A .cue
+# goes in a folder of its own name, which ES-DE shows as one game and launches the .cue in; a PS3
+# .dec.iso (decrypted, what aPS3e takes) loses its .dec, which ES-DE would show in the name.
+target() {
+	local path=$1 name id head header sys
+	name=$(nfc "${1##*/}")
+	name=$(fat "${name}")
+	[[ ${name,,} != *.dec.iso ]] || name="${name:0:${#name}-8}.iso"
+	case ${name##*.} in
+		[Gg][Bb] | [Gg][Bb][Cc]) sys=gb ;;
+		[Gg][Bb][Aa]) sys=gba ;;
+		[Nn][Ee][Ss]) sys=nes ;;
+		[Ss][Ff][Cc] | [Ss][Mm][Cc]) sys=snes ;;
+		[Zz]64 | [Nn]64 | [Vv]64) sys=n64 ;;
+		[Nn][Dd][Ss]) sys=nds ;;
+		3[Dd][Ss] | [Cc][Cc][Ii] | [Zz][Cc][Cc][Ii]) sys=n3ds ;;
+		[Ss][Mm][Ss]) sys=mastersystem ;;
+		[Gg][Ee][Nn] | [Mm][Dd]) sys=megadrive ;;
+		[Ww][Aa][Dd]) sys=wii ;;
+		[Nn][Ss][Pp] | [Xx][Cc][Ii])
+			id=$(switch_id "${source}/${path}")
+			sys=switch
+			[[ -z ${id} ]] || (((16#${id:12} & 16#1fff) == 0)) || sys=switch-addons
+			;;
+		[Rr][Vv][Zz] | [Ww][Bb][Ff][Ss] | [Ii][Ss][Oo] | [Gg][Cc][Mm])
+			head=$(xxd -p -l 640 -c 0 "${source}/${path}")
+			case ${head:0:8} in
+				52565a01) header=${head:176:256} ;;
+				57424653) header=${head:1024:256} ;;
+				*) header=${head:0:256} ;;
+			esac
+			if [[ ${header:48:8} == 5d1c9ea3 ]]; then
+				sys=wii
+			elif [[ ${header:56:8} == c2339f3d ]]; then
+				sys=gc
+			else
+				sys=$(system "${path%%/*}")
+			fi
+			;;
+		*) sys=$(system "${path%%/*}") ;;
+	esac
+	echo "${sys}/${name}"
+}
+
+# A .cue's files, a line each: its path in the library, a tab, its name in the folder. The .cue
+# itself (named as the folder, composed: nfc), then the tracks it names (FILE "..." lines, beside
+# it), named as it spells them, for it to find them.
+parts() {
+	local track name
+	name=$(nfc "${1##*/}")
+	name=$(fat "${name}")
+	printf '%s\t%s\n' "$1" "${name}"
+	tr -d '\r' < "${source}/$1" | sed -n 's/^[[:space:]]*FILE[[:space:]]*"\(.*\)".*/\1/p' | while IFS= read -r track; do
+		printf '%s\t%s\n' "${1%/*}/${track}" "${track##*/}"
+	done
+}
+
+# A path for the RP6's shell, in single quotes.
+quote() {
+	local q="'\\''"
+	printf "'%s'" "${1//\'/${q}}"
+}
+
+if [[ -n ${dir} ]]; then
+	free=$(df -k "${dir}")
+else
+	games=$(sed -n 's/^ *games: *\([^ #]*\).*/\1/p' "${here}/../../../devices/rp6/settings.yml")
+	q=$(quote "${games}")
+	free=$(adb shell -n "mkdir -p ${q} && df -k ${q}")
+fi
+free=$(awk 'END { print $4 * 1024 }' <<< "${free}")
+
+# What's already there, left out of pick's list: the library's files whose target exists, in one
+# listing of the games folder (the microSD's names composed, as Android keeps them: nfc).
+echo "looking for the games already there..." >&2
+if [[ -n ${dir} ]]; then
+	there=$(cd "${dir}" && find . -mindepth 2 -maxdepth 2 ! -name '*.partial')
+	there=$(nfc "${there}")
+else
+	there=$(adb shell -n "cd ${q} && find . -mindepth 2 -maxdepth 2 ! -name '*.partial'")
+fi
+declare -A present=()
+while IFS= read -r line; do
+	[[ -z ${line} ]] || present[${line#./}]=1
+done <<< "${there}"
+have=$(mktemp)
+trap 'rm -f "${have}"' EXIT
+"${here}/pick" --list "${source}" | while IFS= read -r path; do
+	to=$(target "${path}")
+	[[ -z ${present[${to}]:-} ]] || echo "${path}"
+done > "${have}"
+
+# Picked first (pick prints once fzf is done): Esc stops here, and the loop below runs in this
+# shell, which keeps `failed`.
+picked=$(GAMES_FREE=${free} GAMES_HAVE=${have} "${here}/pick" "${source}")
+total=$(grep -c . <<< "${picked}" || true)
+n=0
+failed=()
+while IFS= read -r path; do
+	[[ -n ${path} ]] || continue
+	n=$((n + 1))
+	to=$(target "${path}")
+	if [[ -n ${dir} ]]; then
+		if [[ -e ${dir}/${to} ]]; then
+			echo "[${n}/${total}] already there: ${to}" >&2
+			continue
+		fi
+		echo "[${n}/${total}] ${path} -> ${to}" >&2
+		mkdir -p "${dir}/${to%/*}"
+		if [[ ${to,,} == *.cue ]]; then  # a folder: the .cue and its tracks
+			rm -rf "${dir}/${to}.partial"
+			mkdir "${dir}/${to}.partial"
+			parts "${path}" | while IFS=$'\t' read -r part name; do cp "${source}/${part}" "${dir}/${to}.partial/${name}"; done
+		else
+			cp "${source}/${path}" "${dir}/${to}.partial"
+		fi
+		mv "${dir}/${to}.partial" "${dir}/${to}"
+	else
+		q=$(quote "${games}/${to}")
+		if adb shell -n test -e "${q}"; then
+			echo "[${n}/${total}] already there: ${to}" >&2
+			continue
+		fi
+		echo "[${n}/${total}] ${path} -> ${to}" >&2
+		# Under another name while it's copied: no half game for ES-DE. A transfer adb loses (USB,
+		# the RP6 asleep) is tried again once the RP6 answers again and for a while (a loose cable
+		# comes and goes), then left for the end's list. One the RP6 refuses ("remote ...": a name
+		# it can't create, no room) is left for the list at once.
+		partial=$(quote "${games}/${to}.partial")
+		for try in 1 2 3 4 5; do
+			if [[ ${to,,} == *.cue ]]; then  # a folder: the .cue and its tracks
+				adb shell -n "rm -rf ${partial} && mkdir -p ${partial}"
+				list=$(parts "${path}")
+				pushed=ok
+				while IFS=$'\t' read -r part name; do
+					error=$(adb push -q "${source}/${part}" "${games}/${to}.partial/${name}" 2>&1 > /dev/null) || { pushed=; break; }
+				done <<< "${list}"
+			else
+				error=$(adb push -q "${source}/${path}" "${games}/${to}.partial" 2>&1 > /dev/null) && pushed=ok || pushed=
+			fi
+			if [[ ${pushed} == ok ]]; then
+				adb shell -n mv "${partial}" "${q}"
+				continue 2
+			fi
+			echo "${error}" >&2
+			[[ ${error} != *"remote "* ]] || break
+			echo "copy failed (try ${try}/5), waiting for the RP6" >&2
+			until adb shell -n true 2> /dev/null; do sleep 5; done
+			sleep 15
+		done
+		adb shell -n rm -rf "${partial}" || true
+		failed+=("${path}")
+	fi
+done <<< "${picked}"
+
+if ((${#failed[@]})); then
+	printf 'not copied (run it again, they are picked up where it stopped):\n' >&2
+	printf '  %s\n' "${failed[@]}" >&2
+	exit 1
+fi

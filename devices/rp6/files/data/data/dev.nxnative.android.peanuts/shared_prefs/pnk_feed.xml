@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <!-- Its games' build kits downloaded and kept up to date by itself, without asking. -->
+    <boolean name="feed_allowed" value="true" />
+    <boolean name="feed_prompt_seen" value="true" />
+</map>

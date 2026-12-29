@@ -1,0 +1,8 @@
+{
+	"id": "org.vita3k.emulator",
+	"url": "https://github.com/Vita3K/Vita3K",
+	"author": "Vita3K",
+	"name": "Vita3K",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"apkFilterRegEx\":\"^android-latest\\\\.apk$\",\"versionSource\":\"releaseDate\",\"useLatestAssetDateAsReleaseDate\":true}"
+}

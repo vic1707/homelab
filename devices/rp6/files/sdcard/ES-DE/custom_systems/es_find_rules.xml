@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ruleList>
+    <emulator name="DROIDDECK">
+        <!-- Steam client DroidDeck -->
+        <rule type="androidpackage">
+            <entry>com.droiddeck.launcher/.FrontEndActivity</entry>
+        </rule>
+    </emulator>
+    <emulator name="PEANUTS-NATIVE">
+        <!-- Switch games built as native Android code -->
+        <rule type="androidpackage">
+            <entry>dev.nxnative.android.peanuts/dev.peanuts.launch.LaunchActivity</entry>
+        </rule>
+    </emulator>
+</ruleList>

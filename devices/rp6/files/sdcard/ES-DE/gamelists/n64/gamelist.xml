@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- The N64 system starts in ParaLLEl N64, not ES-DE's default Mupen64Plus-Next: on the RP6 that core
+     takes no input from the pad (2026-12-31, RetroArch 1.22.2, both Vulkan and GL), ParaLLEl does. -->
+<alternativeEmulator>
+	<label>ParaLLEl N64</label>
+</alternativeEmulator>
+<gameList>
+	<game>
+		<path>./Super Mario 64 - Last Impact (USA) (v1.2).z64</path>
+		<name>Super Mario 64: Last Impact</name>
+	</game>
+	<game>
+		<path>./Super Mario 64 - Sunshine 64.z64</path>
+		<name>Super Mario Sunshine 64</name>
+	</game>
+</gameList>

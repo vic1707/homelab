@@ -1,0 +1,172 @@
+{
+  "inputMapper": [
+    {
+      "input": "A",
+      "assignment": {
+        "type": "key",
+        "keyCode": 97
+      }
+    },
+    {
+      "input": "B",
+      "assignment": {
+        "type": "key",
+        "keyCode": 96
+      }
+    },
+    {
+      "input": "X",
+      "assignment": {
+        "type": "key",
+        "keyCode": 100
+      }
+    },
+    {
+      "input": "Y",
+      "assignment": {
+        "type": "key",
+        "keyCode": 99
+      }
+    },
+    {
+      "input": "LEFT",
+      "assignment": {
+        "type": "axis",
+        "axisCode": 15,
+        "direction": "NEGATIVE"
+      },
+      "altAssignment": {
+        "type": "axis",
+        "axisCode": 0,
+        "direction": "NEGATIVE"
+      }
+    },
+    {
+      "input": "RIGHT",
+      "assignment": {
+        "type": "axis",
+        "axisCode": 15,
+        "direction": "POSITIVE"
+      },
+      "altAssignment": {
+        "type": "axis",
+        "axisCode": 0,
+        "direction": "POSITIVE"
+      }
+    },
+    {
+      "input": "UP",
+      "assignment": {
+        "type": "axis",
+        "axisCode": 16,
+        "direction": "NEGATIVE"
+      },
+      "altAssignment": {
+        "type": "axis",
+        "axisCode": 1,
+        "direction": "NEGATIVE"
+      }
+    },
+    {
+      "input": "DOWN",
+      "assignment": {
+        "type": "axis",
+        "axisCode": 16,
+        "direction": "POSITIVE"
+      },
+      "altAssignment": {
+        "type": "axis",
+        "axisCode": 1,
+        "direction": "POSITIVE"
+      }
+    },
+    {
+      "input": "L",
+      "assignment": {
+        "type": "key",
+        "keyCode": 102
+      }
+    },
+    {
+      "input": "R",
+      "assignment": {
+        "type": "key",
+        "keyCode": 103
+      }
+    },
+    {
+      "input": "START",
+      "assignment": {
+        "type": "key",
+        "keyCode": 108
+      }
+    },
+    {
+      "input": "SELECT",
+      "assignment": {
+        "type": "key",
+        "keyCode": 109
+      }
+    },
+    {
+      "input": "HINGE",
+      "assignment": {
+        "type": "none"
+      }
+    },
+    {
+      "input": "PAUSE",
+      "assignment": {
+        "type": "key",
+        "keyCode": 110
+      },
+      "altAssignment": {
+        "type": "key",
+        "keyCode": 98
+      }
+    },
+    {
+      "input": "FAST_FORWARD",
+      "assignment": {
+        "type": "key",
+        "keyCode": 101
+      }
+    },
+    {
+      "input": "MICROPHONE",
+      "assignment": {
+        "type": "none"
+      }
+    },
+    {
+      "input": "RESET",
+      "assignment": {
+        "type": "none"
+      }
+    },
+    {
+      "input": "SWAP_SCREENS",
+      "assignment": {
+        "type": "none"
+      }
+    },
+    {
+      "input": "QUICK_SAVE",
+      "assignment": {
+        "type": "none"
+      }
+    },
+    {
+      "input": "QUICK_LOAD",
+      "assignment": {
+        "type": "none"
+      }
+    },
+    {
+      "input": "REWIND",
+      "assignment": {
+        "type": "none"
+      }
+    }
+  ]
+}

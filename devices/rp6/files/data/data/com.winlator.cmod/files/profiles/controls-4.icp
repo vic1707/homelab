@@ -1,0 +1,86 @@
+{
+  "id": 4,
+  "name": "RPG Maker (RP6 gamepad)",
+  "cursorSpeed": 1.0,
+  "elements": [],
+  "controllers": [
+    {
+      "id": "90dfbbe0bbbab74642c53cae4ae0aa640d40ec21",
+      "name": "Xbox Wireless Controller",
+      "controllerBindings": [
+        {
+          "keyCode": 96,
+          "binding": "KEY_X"
+        },
+        {
+          "keyCode": 97,
+          "binding": "KEY_C"
+        },
+        {
+          "keyCode": 99,
+          "binding": "KEY_D"
+        },
+        {
+          "keyCode": 100,
+          "binding": "KEY_Z"
+        },
+        {
+          "keyCode": 102,
+          "binding": "KEY_Q"
+        },
+        {
+          "keyCode": 103,
+          "binding": "KEY_W"
+        },
+        {
+          "keyCode": 104,
+          "binding": "KEY_A"
+        },
+        {
+          "keyCode": 105,
+          "binding": "KEY_S"
+        },
+        {
+          "keyCode": 108,
+          "binding": "KEY_ENTER"
+        },
+        {
+          "keyCode": 109,
+          "binding": "KEY_ESC"
+        },
+        {
+          "keyCode": 19,
+          "binding": "KEY_UP"
+        },
+        {
+          "keyCode": 20,
+          "binding": "KEY_DOWN"
+        },
+        {
+          "keyCode": 21,
+          "binding": "KEY_LEFT"
+        },
+        {
+          "keyCode": 22,
+          "binding": "KEY_RIGHT"
+        },
+        {
+          "keyCode": -3,
+          "binding": "KEY_UP"
+        },
+        {
+          "keyCode": -4,
+          "binding": "KEY_DOWN"
+        },
+        {
+          "keyCode": -1,
+          "binding": "KEY_LEFT"
+        },
+        {
+          "keyCode": -2,
+          "binding": "KEY_RIGHT"
+        }
+      ]
+    }
+  ]
+}

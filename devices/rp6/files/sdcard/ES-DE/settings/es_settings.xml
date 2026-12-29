@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!-- The east button (the RP6 labels it A) confirms; help glyphs keep Xbox names, so it shows as B. -->
+<bool name="InputSwapButtons" value="true" />
+<bool name="InputTouchOverlay" value="false" />
+<string name="Theme" value="essentials-es-de" />
+<bool name="AlternativeEmulatorPerGame" value="true" />
+<!-- The scraper fills only what a game lacks: it keeps the names from gamelists/. -->
+<bool name="ScraperOverwriteData" value="false" />

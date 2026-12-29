@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<alternativeEmulator>
+	<label>Dolphin (Standalone)</label>
+</alternativeEmulator>
+<gameList>
+	<game>
+		<path>./Tales of Symphonia (France) (Disc 1).rvz</path>
+		<name>Tales of Symphonia – Disc 1</name>
+	</game>
+	<game>
+		<path>./Tales of Symphonia (France) (Disc 2).rvz</path>
+		<name>Tales of Symphonia – Disc 2</name>
+	</game>
+</gameList>

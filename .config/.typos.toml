@@ -16,5 +16,8 @@ extend-ignore-re = [
 	"age.[a-zA-Z0-9]{1955}",
 
 	# tool name
-	"parm", "PARM"
+	"parm", "PARM",
+
+	# Sony's firmware files (PS3UPDAT.PUP, PSP2UPDAT.PUP)
+	"PS(?:3|P2)UPDAT"
 ]

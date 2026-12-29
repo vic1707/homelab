@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="global:config:overlay_mask" value="0" />
+    <int name="global:config:overlay_scale" value="100" />
+    <int name="global:config:overlay_opacity" value="100" />
+    <boolean name="global:config:hide_overlay_on_controller" value="true" />
+</map>

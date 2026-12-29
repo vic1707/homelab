@@ -1,0 +1,8 @@
+{
+	"id": "me.magnum.melonds",
+	"url": "https://github.com/rafaelvcaetano/melonDS-android",
+	"author": "rafaelvcaetano",
+	"name": "melonDS",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"apkFilterRegEx\":\"prod-release\\\\.apk$\"}"
+}

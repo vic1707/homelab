@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="FirstApplicationLaunch" value="false" />
+    <boolean name="EmulationMenuSettings_ShowOverlay" value="false" />
+    <string name="CITRA_DIRECTORY">content://com.android.externalstorage.documents/tree/primary%3AAzahar</string>
+</map>

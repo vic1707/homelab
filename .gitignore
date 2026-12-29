@@ -76,6 +76,11 @@
 !devices/*/files/
 !devices/*/files/**
 !devices/tv/install.py
+!devices/rp6/install.py
+!devices/rp6/backup.py
+!devices/rp6/PC-GAMES.md
+!devices/rp6/recipe.parmentier.yml
+!devices/rp6/parmentier.lock
 !devices/hydra/firmware.yml
 !devices/switch/recipe.parmentier.yml
 !devices/switch/custom_bootlogos.zip

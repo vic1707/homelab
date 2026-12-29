@@ -1,0 +1,8 @@
+{
+	"id": "aenu.aps3e",
+	"url": "https://github.com/aenu1/aps3e",
+	"author": "aenu1",
+	"name": "aPS3e",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"apkFilterRegEx\":\"\\\\.apk$\"}"
+}

@@ -1,0 +1,8 @@
+{
+	"id": "app.gamenative",
+	"url": "https://github.com/utkarshdalal/GameNative",
+	"author": "utkarshdalal",
+	"name": "GameNative",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"apkFilterRegEx\":\"^gamenative-v[0-9.]+\\\\.apk$\"}"
+}

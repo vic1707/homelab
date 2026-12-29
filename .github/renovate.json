@@ -120,8 +120,15 @@
 			"transformTemplates": [
 				"{\"releases\":[{\"version\":$match($join(releases.version, '\\n'), /Firmware (\\d+\\.\\d+\\.\\d+) is supported/).groups[0],\"homepage\":\"https://switch.hacks.guide/extras/updating\"}]}"
 			]
+		},
+		"es-de": {
+			"description": "ES-DE's Android releases, as its public Patreon posts title them: ES-DE 3.5.0-65 is now available for download",
+			"defaultRegistryUrlTemplate": "https://www.patreon.com/api/posts?filter[campaign_id]={{packageName}}&sort=-published_at&fields[post]=title,published_at",
+			"format": "json",
+			"transformTemplates": [
+				"{\"releases\":[data[$match(attributes.title, /^ES-DE \\S+ is now available/)].{\"version\": $match(attributes.title, /^ES-DE (\\S+) is now/).groups[0], \"releaseTimestamp\": attributes.published_at}]}"
+			]
 		}
-
 	},
 	"packageRules": [
 		{
@@ -181,6 +188,15 @@
 			"versioning": "regex:^(?<major>\\d+)$",
 			"prBodyNotes": [
 				"Super Smash REX's Wii build is on MediaFire: open https://www.rexbuild.site/downloads in a browser, follow the Wii link to its direct download (the `downloadNNNN.mediafire.com` URL, whose key expires), and update the recipe's REX `url` and `sha256`."
+			]
+		},
+		{
+			"description": "Versions are in the recipe's annotations",
+			"matchFileNames": ["devices/rp6/recipe.parmentier.yml"],
+			"groupName": "Retroid Pocket 6",
+			"separateMajorMinor": false,
+			"prBodyNotes": [
+				"If ES-DE is in this PR (its APK link holds a secret id, encrypted in the recipe): copy the new APK link from ES-DE's Patreon email (or its self-service resend tool) and write it in clear over ES-DE's encrypted `url`, put its SHA-256 (`curl -sL <url> | shasum -a 256`) in `sha256`, then run `mise run sops-seal devices/rp6/recipe.parmentier.yml` (not `sops edit`, which rewrites the whole file). Check that `sops decrypt` succeeds."
 			]
 		},
 		{

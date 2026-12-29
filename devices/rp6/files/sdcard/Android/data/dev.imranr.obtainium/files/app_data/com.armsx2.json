@@ -1,0 +1,8 @@
+{
+	"id": "com.armsx2",
+	"url": "https://github.com/ARMSX2/ARMSX2",
+	"author": "ARMSX2",
+	"name": "ARMSX2",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"apkFilterRegEx\":\"-a15-armv8\\\\.2-sdk35\\\\.apk$\"}"
+}

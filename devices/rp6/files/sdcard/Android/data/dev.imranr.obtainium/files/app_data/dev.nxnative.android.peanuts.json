@@ -1,0 +1,8 @@
+{
+	"id": "dev.nxnative.android.peanuts",
+	"url": "https://github.com/igawa6/peanuts-native",
+	"author": "igawa6",
+	"name": "Peanuts Native",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"versionExtractionRegEx\":\"\\\\d+(\\\\.\\\\d+)+\",\"matchGroupToUse\":\"$0\",\"versionDetection\":true}"
+}

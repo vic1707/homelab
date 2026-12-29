@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="flutter.welcomeShown" value="true" />
+    <boolean name="flutter.firstRun" value="false" />
+    <long name="flutter.updateInterval" value="720" />
+    <boolean name="flutter.enableBackgroundUpdates" value="true" />
+    <string name="flutter.bgGuardOnWiFi">checksOnly</string>
+    <string name="flutter.bgGuardWhileCharging">checksAndUpdates</string>
+    <boolean name="flutter.checkOnStart" value="true" />
+    <boolean name="flutter.removeOnExternalUninstall" value="false" />
+</map>

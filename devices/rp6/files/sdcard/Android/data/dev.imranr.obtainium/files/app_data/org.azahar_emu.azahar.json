@@ -1,0 +1,8 @@
+{
+	"id": "org.azahar_emu.azahar",
+	"url": "https://github.com/azahar-emu/azahar",
+	"author": "azahar-emu",
+	"name": "Azahar",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"apkFilterRegEx\":\"^azahar-android-vanilla-.*\\\\.apk$\"}"
+}

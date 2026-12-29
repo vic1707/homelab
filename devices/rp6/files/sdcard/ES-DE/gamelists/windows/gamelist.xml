@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- The PC system's games not started by DroidDeck, its default (custom_systems/es_systems.xml). -->
+<gameList>
+	<game>
+		<path>./AM2R.desktop</path>
+		<altemulator>Winlator Cmod (Standalone)</altemulator>
+	</game>
+	<game>
+		<path>./Cove Kid.desktop</path>
+		<altemulator>Winlator Cmod (Standalone)</altemulator>
+	</game>
+	<game>
+		<path>./Pokemon Infinite Fusion.desktop</path>
+		<altemulator>Winlator Cmod (Standalone)</altemulator>
+	</game>
+	<game>
+		<path>./Pokemon Infinite Fusion 2.desktop</path>
+		<altemulator>Winlator Cmod (Standalone)</altemulator>
+	</game>
+	<game>
+		<path>./Pokemon Insurgence.desktop</path>
+		<altemulator>Winlator Cmod (Standalone)</altemulator>
+	</game>
+	<game>
+		<path>./Pokemon Re Union.desktop</path>
+		<altemulator>Winlator Cmod (Standalone)</altemulator>
+	</game>
+	<game>
+		<path>./Katawa Shoujo.app</path>
+		<altemulator>Android App</altemulator>
+	</game>
+	<game>
+		<path>./Pokemon Uranium.app</path>
+		<altemulator>Android App</altemulator>
+	</game>
+</gameList>

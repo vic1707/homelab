@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="m_left_joystick_enabled" value="false" />
+    <boolean name="m_right_joystick_enabled" value="false" />
+    <boolean name="m_dpad_enabled" value="false" />
+    <boolean name="m_square_enabled" value="false" />
+    <boolean name="m_cross_enabled" value="false" />
+    <boolean name="m_triangle_enabled" value="false" />
+    <boolean name="m_circle_enabled" value="false" />
+    <boolean name="m_start_enabled" value="false" />
+    <boolean name="m_select_enabled" value="false" />
+    <boolean name="m_l1_enabled" value="false" />
+    <boolean name="m_r1_enabled" value="false" />
+    <boolean name="m_l2_enabled" value="false" />
+    <boolean name="m_r2_enabled" value="false" />
+    <boolean name="m_l3_enabled" value="false" />
+    <boolean name="m_r3_enabled" value="false" />
+    <boolean name="m_ps_enabled" value="false" />
+</map>

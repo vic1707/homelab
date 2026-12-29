@@ -1,0 +1,9 @@
+{
+	"id": "com.retroarch.aarch64",
+	"url": "https://buildbot.libretro.com/stable/",
+	"author": "Libretro",
+	"name": "RetroArch",
+	"overrideSource": "HTML",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"intermediateLink\":[{\"customLinkFilterRegex\":\"\\\\d+\\\\.\\\\d+\\\\.\\\\d+\",\"filterByLinkText\":true},{\"customLinkFilterRegex\":\"android\",\"filterByLinkText\":true}],\"customLinkFilterRegex\":\"RetroArch_aarch64\\\\.apk$\",\"versionExtractionRegEx\":\"(\\\\d+\\\\.\\\\d+\\\\.\\\\d+)\",\"matchGroupToUse\":\"$1\",\"requestHeader\":[{\"requestHeader\":\"User-Agent: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36\"}]}"
+}

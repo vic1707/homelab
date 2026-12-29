@@ -1,0 +1,112 @@
+---
+# Applied by `install.py settings`.
+settings:
+    home: org.es_de.frontend/.MainActivityHomeApp
+    games: /storage/EB7B-702B/ROMs # ID of the SD HARDCODED in a bunch of places
+    night_mode: true
+
+    # AYN's own settings (Settings › AYN)
+    # xbox causes an inversion in droiddeck of a<->b x<->y, nintendo causes more of these
+    ayn:
+        gamepad_layout: xbox # nintendo
+
+    # list of "only while the app is used" allowed permission, rest are denied
+    permissions:
+        org.es_de.frontend: [MANAGE_EXTERNAL_STORAGE]
+        dev.imranr.obtainium: [REQUEST_INSTALL_PACKAGES]
+        # Its site build targets SDK 28: legacy storage permissions.
+        com.retroarch.aarch64: [READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE]
+        org.dolphinemu.dolphinemu: [gc/, wii/]
+        # Android 17's ACCESS_LOCAL_NETWORK: Azahar refuses to start without it.
+        org.azahar_emu.azahar: [MANAGE_EXTERNAL_STORAGE, ACCESS_LOCAL_NETWORK, n3ds/, /storage/emulated/0/Azahar/]
+        me.magnum.melonds: [nds/]
+        dev.eden.eden_emulator: [MANAGE_EXTERNAL_STORAGE]
+        com.armsx2: [MANAGE_EXTERNAL_STORAGE, ps2/]
+        aenu.aps3e: [ps3/]
+        org.ppsspp.ppsspp: [psp/]
+        com.flycast.emulator: [dreamcast/, naomi/, naomi2/, naomigd/, atomiswave/]
+        org.vita3k.emulator: [MANAGE_EXTERNAL_STORAGE]
+        # Targets SDK 28: legacy storage permissions, and all files for its drives (the microSD's PC/
+        # folder) and the .desktop shortcuts ES-DE hands it.
+        com.winlator.cmod: [READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, MANAGE_EXTERNAL_STORAGE]
+        # Moonlight and DroidDeck stream from the local network.
+        com.limelight: [ACCESS_LOCAL_NETWORK]
+        com.droiddeck.launcher: [ACCESS_LOCAL_NETWORK]
+        me.zhanghai.android.files: [MANAGE_EXTERNAL_STORAGE]
+        # Reads keys, firmware and dumps, and writes ES-DE's entries in the games folder, by path.
+        dev.nxnative.android.peanuts: [MANAGE_EXTERNAL_STORAGE]
+
+    system:
+        screen_off_timeout: "300000" # 5 min
+        haptic_feedback_enabled: "0"
+        sound_effects_enabled: "0"
+        lockscreen_sounds_enabled: "0"
+        # Locked in landscape
+        accelerometer_rotation: "0"
+        user_rotation: "0"
+    secure:
+        charging_sounds_enabled: "0"
+        charging_vibration_enabled: "0"
+    global:
+        window_animation_scale: "0.5"
+        transition_animation_scale: "0.5"
+        animator_duration_scale: "0.5"
+        # would kill droiddeck steam session
+        settings_enable_monitor_phantom_procs: "false"
+        heads_up_notifications_enabled: "0"
+
+# `adb shell cmd package install-existing <package>` to restore
+removed:
+    - org.lineageos.twelve # Music
+    - org.lineageos.recorder
+    - org.lineageos.jelly # Browser
+    - org.lineageos.glimpse # Gallery
+    - org.lineageos.etar # Calendar
+    - com.android.deskclock
+    - com.android.calculator2
+    - org.lineageos.audiofx
+
+retroarch:
+    package: com.retroarch.aarch64
+    # Nightly only: the buildbot keeps no stable Android cores. RetroArch's Online Updater
+    # (Update Installed Cores) keeps them current after this first install.
+    cores_url: https://buildbot.libretro.com/nightly/android/latest/arm64-v8a
+    cores:
+        # Arcade, Neo Geo, CPS1-3
+        - fbneo
+        - mame2003_plus
+        # Neo Geo CD (ES-DE's default for neogeocd)
+        - neocd
+        # PlayStation
+        - swanstation
+        - mednafen_psx_hw
+        # Nintendo
+        - mupen64plus_next_gles3
+        - parallel_n64
+        - gambatte
+        - sameboy
+        - mgba
+        - mesen
+        - fceumm
+        - snes9x
+        - bsnes
+        - mednafen_vb
+        - melondsds
+        # Sega
+        - genesis_plus_gx
+        - picodrive
+        - mednafen_saturn
+        - yabasanshiro
+        # NEC, SNK, Bandai, Atari, others
+        - mednafen_pce
+        - mednafen_pce_fast
+        - mednafen_supergrafx
+        - mednafen_wswan
+        - mednafen_ngp
+        - stella
+        - prosystem
+        - handy
+        - opera
+        - bluemsx
+        - dosbox_pure
+        - scummvm

@@ -1,0 +1,571 @@
+# yaml-language-server: $schema=https://github.com/vic1707/parmentier/releases/download/v0.3.0/parmentier.schema.json
+parmentier: 1
+
+x-secrets:
+    screenscraper:
+        username: ENC[AES256_GCM,data:YMByw2YzCw==,iv:ORdE63rzI+AtWlgR4oRcAIy2Tq2PUGJfyMs34/5+lU4=,tag:DSudi0pQscG2NMLuGYVJrA==,type:str] # not email
+        password: ENC[AES256_GCM,data:As3awRI7lC0Gv7KZA+M/IsrBViI=,iv:4sWKivbHUy+9A3uQ9E1spLLQySB0f/3BB/1y/sMgHZ0=,tag:GYFKuL8Uc2hiAOsiny2O4w==,type:str]
+    retroachievements:
+        username: ENC[AES256_GCM,data:hD9vQ/Kpzg==,iv:/CKER4ZVuNLXy8S0kqJnQlev1/eu3xbJnPdKn5Xnkus=,tag:bSbwfsXXmqbq+H+wfQP2Bg==,type:str] # not email
+        password: ENC[AES256_GCM,data:rXICxtmzrRfiGjq8Z5NjL5JZSX9umQfl+t83MiSl7c3GiqKZYi/WoaV56OCj1x/74l9nqUw3522ZjZWw,iv:wKVCbZ0qeFArJrkMY5n8cmJxEdQLEwKiYvoH1tcNMMM=,tag:VTSCgLzwfCtfFNKpxAmb4g==,type:str]
+    # Fine grained, no permission, read-only public repos, allows obtainium to not hit gh rate limits
+    github: ENC[AES256_GCM,data:0nD25jcEqyTHWxHaN73cy8b0u8bFPuGIBN5tqx058TKKGbryB4LF9XwYsMBB2RODIjXjp7IjnjTQ5VHoGS2V9UfQwHiGqO4HcnsWN+er3dVo4D+I1vh5hKgg5dBO,iv:Qsyz0eZpt8mTjbaQnzebOXjPqfePFmf9lPeHedCLJDc=,tag:247xdML5sdk/p3GzDHHy1Q==,type:str]
+
+targets:
+    apks:
+        profile: exfat
+        packages:
+            obtainium:
+                # Updates itself afterwards: the lock only matters to a fresh install (`parm update` moves it).
+                github: { repo: ImranR98/Obtainium, tag: latest, asset: app-arm64-v8a-release.apk }
+                to: /dev.imranr.obtainium.apk
+
+            es-de:
+                # renovate: datasource=custom.es-de depName=es-de packageName=8575419 versioning=loose
+                x-version: 3.5.0-65
+                files:
+                    # The link is encrypted: Patreon's link holds a secret id, and ES-DE asks that it is not shared.
+                    /org.es_de.frontend.apk:
+                        # yaml-language-server-disable pattern, URI
+                        url: ENC[AES256_GCM,data:q4Vt4LZuPhJSaJpSJtAVKeCGQ1f6Awt8OWshy/+AK+vdzOXzf2n9ofshp5EFd/d8QVsTwL8LgoHhIkx80nI=,iv:AcP/5hoHCi4htrxP7T9XfoR2bFtv35qFzRQiSqlgvj0=,tag:MJoalHSOZhaNIOU7FSwCAA==,type:str]
+                        # yaml-language-server-disable pattern, sha256
+                        sha256: ENC[AES256_GCM,data:miGH3mbJ0F5L23zcIpZGCc4bg2VkYGbTmXqmz/ge/dTYArbdZa1xs+5kf4NqhqkvhORmL7pw2loRfk2H4YAsgA==,iv:55XPVt61wSoboywlKbdhITywZdf8vro8mjRtCiPE6qk=,tag:0S7EEucYZ/gShcHVWJ8ZIw==,type:str]
+
+    obtainium:
+        profile: exfat
+        packages:
+            obtainium-settings:
+                files:
+                    # Flutter's shared preferences: every key takes `flutter.`, ints are <long>.
+                    /data/data/dev.imranr.obtainium/shared_prefs/FlutterSharedPreferences.xml:
+                        path: files/data/data/dev.imranr.obtainium/shared_prefs/FlutterSharedPreferences.xml
+
+            obtainium-apps:
+                path: files/sdcard/Android/data/dev.imranr.obtainium/files/app_data/
+                unpack: /sdcard/Android/data/dev.imranr.obtainium/files/app_data/
+
+    device:
+        profile: exfat
+        parts:
+            drivers:
+                packages:
+                    # Two Mesa Turnip builds, as every driver has its own strengths: each app that keeps a
+                    # driver library gets both (Banners selected), the rest import one from /sdcard/Drivers.
+                    #
+                    # Banners-Turnip's standard build (Adreno 6xx/7xx): not its 8G2-OneUI variant, which forces
+                    # a UBWC hint for Samsung firmware and glitches elsewhere. The glob's final digit leaves out
+                    # every variant (-OneUI, -A8xx, -Linux, -Wayland, -AIO, -Test).
+                    banners-zip:
+                        # renovate: datasource=github-releases depName=The412Banner/Banners-Turnip versioning=loose
+                        github: &turnip { repo: The412Banner/Banners-Turnip, tag: v27.0.0-20261226, asset: "Turnip-v*[0-9].zip" }
+                        to: /sdcard/Drivers/turnip-banners.zip
+                    # MrPurple's "toasted" builds (their own patches over Mesa), not the -AYANEO ones.
+                    purple-zip:
+                        # renovate: datasource=github-releases depName=MrPurple666/purple-turnip versioning=regex:^vturnip_mrpurple_T(?<major>\d+)(?:v(?<minor>\d+))?(?:hf)?-toasted\.adpkg$
+                        github: &purple { repo: MrPurple666/purple-turnip, tag: vturnip_mrpurple_T31v2-toasted.adpkg, asset: "turnip_mrpurple_T*-toasted.adpkg.zip" }
+                        to: /sdcard/Drivers/turnip-purple.zip
+
+            es-de:
+                packages:
+                    es-de-settings:
+                        files:
+                            /sdcard/ES-DE/settings/es_settings.xml:
+                                path: files/sdcard/ES-DE/settings/es_settings.xml
+                    es-de-theme:
+                        # renovate: datasource=github-tags depName=DylanMadigan/essentials-es-de tag=1.2.0
+                        github_tree: { repo: DylanMadigan/essentials-es-de, commit: 491de554f9a1c06a750fde04d97e7e9cfecba844, path: "**" }
+                        unpack: /sdcard/ES-DE/themes/essentials-es-de/
+                    es-de-droiddeck:
+                        path: files/sdcard/ES-DE/custom_systems/
+                        unpack: /sdcard/ES-DE/custom_systems/
+                    es-de-emulators:
+                        path: files/sdcard/ES-DE/gamelists/
+                        unpack: /sdcard/ES-DE/gamelists/
+                    es-de-pc:
+                        files:
+                            /storage/EB7B-702B/ROMs/windows/Katawa Shoujo.app:
+                                inline: sh.fhs.ksre
+                            /storage/EB7B-702B/ROMs/windows/Pokemon Uranium.app:
+                                inline: com.mkxpz.uranium
+
+            retroarch:
+                packages:
+                    retroarch-config:
+                        files:
+                            # Where ES-DE tells RetroArch to read it. RetroArch adds its other keys on its first
+                            # start, and forces libretro_directory to its cores folder each time.
+                            /sdcard/Android/data/com.retroarch.aarch64/files/retroarch.cfg:
+                                path: files/sdcard/Android/data/com.retroarch.aarch64/files/retroarch.cfg
+
+            eden:
+                packages:
+                    # Its driver library: kept as zips, Eden unpacks the selected one into its private gpu_driver/.
+                    eden-turnip:
+                        github: *turnip
+                        to: /sdcard/Android/data/dev.eden.eden_emulator/files/gpu_drivers/turnip.zip
+                    eden-purple:
+                        github: *purple
+                        to: /sdcard/Android/data/dev.eden.eden_emulator/files/gpu_drivers/purple.zip
+                    eden-config:
+                        files:
+                            /sdcard/Android/data/dev.eden.eden_emulator/files/config/config.ini:
+                                path: files/sdcard/Android/data/dev.eden.eden_emulator/files/config/config.ini
+                            /data/data/dev.eden.eden_emulator/shared_prefs/dev.eden.eden_emulator_preferences.xml:
+                                path: files/data/data/dev.eden.eden_emulator/shared_prefs/dev.eden.eden_emulator_preferences.xml
+
+            dolphin:
+                packages:
+                    dolphin-turnip:
+                        github: *turnip
+                        # Dolphin loads it from here, extracted; GFX.ini names its library.
+                        unpack: /data/data/org.dolphinemu.dolphinemu/files/GPUDrivers/Extracted/
+                    dolphin-config:
+                        path: files/sdcard/Android/data/org.dolphinemu.dolphinemu/files/Config/
+                        unpack: /sdcard/Android/data/org.dolphinemu.dolphinemu/files/Config/
+
+            azahar:
+                packages:
+                    azahar-turnip:
+                        github: *turnip
+                        # Azahar uses whatever driver is extracted here.
+                        unpack: /data/data/org.azahar_emu.azahar/files/gpu_driver/
+                    # Its driver library, listed in its driver manager, in its user folder.
+                    azahar-turnip-zip:
+                        github: *turnip
+                        to: /sdcard/Azahar/gpu_drivers/turnip.zip
+                    azahar-purple-zip:
+                        github: *purple
+                        to: /sdcard/Azahar/gpu_drivers/purple.zip
+                    azahar-config:
+                        files:
+                            /data/data/org.azahar_emu.azahar/shared_prefs/org.azahar_emu.azahar_preferences.xml:
+                                path: files/data/data/org.azahar_emu.azahar/shared_prefs/org.azahar_emu.azahar_preferences.xml
+                            /sdcard/Azahar/config/config.ini:
+                                path: files/sdcard/Azahar/config/config.ini
+
+            armsx2:
+                packages:
+                    armsx2-turnip:
+                        github: *turnip
+                        unpack: /data/data/com.armsx2/files/drivers/turnip/
+                    armsx2-purple:
+                        github: *purple
+                        unpack: /data/data/com.armsx2/files/drivers/purple/
+                    armsx2-config:
+                        files:
+                            /data/data/com.armsx2/shared_prefs/ARMSX2.xml:
+                                path: files/data/data/com.armsx2/shared_prefs/ARMSX2.xml
+
+            aps3e:
+                packages:
+                    aps3e-turnip:
+                        github: *turnip
+                        unpack: /data/data/aenu.aps3e/aps3e/aps3e/driver/
+                    aps3e-config:
+                        files:
+                            /sdcard/Android/data/aenu.aps3e/files/aps3e/config/default_config.yml: &aps3e-config
+                                path: files/sdcard/Android/data/aenu.aps3e/files/aps3e/config/default_config.yml
+                            /sdcard/Android/data/aenu.aps3e/files/aps3e/config/config.yml: *aps3e-config
+                            /data/data/aenu.aps3e/shared_prefs/aenu.aps3e_preferences.xml:
+                                path: files/data/data/aenu.aps3e/shared_prefs/aenu.aps3e_preferences.xml
+
+            vita3k:
+                packages:
+                    vita3k-turnip:
+                        github: *turnip
+                        unpack: /data/data/org.vita3k.emulator/files/driver/turnip/
+                    vita3k-purple:
+                        github: *purple
+                        unpack: /data/data/org.vita3k.emulator/files/driver/purple/
+                    vita3k-config:
+                        path: files/data/data/org.vita3k.emulator/shared_prefs/
+                        unpack: /data/data/org.vita3k.emulator/shared_prefs/
+                        files:
+                            /sdcard/Android/data/org.vita3k.emulator/files/config.yml:
+                                path: files/sdcard/Android/data/org.vita3k.emulator/files/config.yml
+
+            ppsspp:
+                packages:
+                    ppsspp-turnip:
+                        github: *turnip
+                        unpack: /data/data/org.ppsspp.ppsspp/files/drivers/turnip/
+                    ppsspp-purple:
+                        github: *purple
+                        unpack: /data/data/org.ppsspp.ppsspp/files/drivers/purple/
+                    ppsspp-config:
+                        files:
+                            /data/data/org.ppsspp.ppsspp/files/memstick_dir.txt:
+                                inline: /storage/emulated/0/Android/data/org.ppsspp.ppsspp/files
+                            /sdcard/Android/data/org.ppsspp.ppsspp/files/PSP/SYSTEM/ppsspp.ini:
+                                path: files/sdcard/Android/data/org.ppsspp.ppsspp/files/PSP/SYSTEM/ppsspp.ini
+
+            flycast:
+                packages:
+                    flycast-turnip:
+                        github: *turnip
+                        unpack: /data/data/com.flycast.emulator/files/gpu_driver/
+                    flycast-config:
+                        files:
+                            /sdcard/Android/data/com.flycast.emulator/files/emu.cfg:
+                                path: files/sdcard/Android/data/com.flycast.emulator/files/emu.cfg
+
+            melonds:
+                packages:
+                    melonds-config:
+                        files:
+                            /data/data/me.magnum.melonds/shared_prefs/me.magnum.melonds_preferences.xml:
+                                path: files/data/data/me.magnum.melonds/shared_prefs/me.magnum.melonds_preferences.xml
+                            /data/data/me.magnum.melonds/files/controller_config.json:
+                                path: files/data/data/me.magnum.melonds/files/controller_config.json
+
+            winlator:
+                packages:
+                    winlator-controls:
+                        files:
+                            /data/data/com.winlator.cmod/files/profiles/controls-4.icp:
+                                path: files/data/data/com.winlator.cmod/files/profiles/controls-4.icp
+
+            peanuts:
+                packages:
+                    peanuts-settings:
+                        files:
+                            /data/data/dev.nxnative.android.peanuts/shared_prefs/peanuts.xml:
+                                path: files/data/data/dev.nxnative.android.peanuts/shared_prefs/peanuts.xml
+                            /data/data/dev.nxnative.android.peanuts/shared_prefs/pnk_feed.xml:
+                                path: files/data/data/dev.nxnative.android.peanuts/shared_prefs/pnk_feed.xml
+
+            droiddeck:
+                packages:
+                    droiddeck-controls:
+                        files:
+                            /data/data/com.droiddeck.launcher/shared_prefs/input-profiles.xml:
+                                path: files/data/data/com.droiddeck.launcher/shared_prefs/input-profiles.xml
+
+            bios:
+                packages:
+                    switch-keys:
+                        files:
+                            /sdcard/Android/data/dev.eden.eden_emulator/files/keys/prod.keys:
+                                inline_xz: ENC[AES256_GCM,data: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,iv:bsbJBj+ClRrh9M7VzgNtaR8c+rTYsyP0SrIBNBcfcPQ=,tag:AZZONQ606HY2aJeB70hbaQ==,type:str]
+                            /sdcard/Android/data/dev.eden.eden_emulator/files/keys/title.keys:
+                                inline_xz: ENC[AES256_GCM,data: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,iv:n+qxp4WUwZFcuEx7veqm95V9YUh8vmI3C1ydWg1A4DU=,tag:DmXDBpJrEx3A+ojCRU2iNQ==,type:str]
+                            /data/data/dev.nxnative.android.peanuts/files/keys/prod.keys:
+                                inline_xz: ENC[AES256_GCM,data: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,iv:wuWaniwL3wO88uIcYP1JDu/Kl4OD+lNsvQkGIEQWUQY=,tag:XPHgpQ2N8qD34glToodsEQ==,type:str]
+
+                    switch-firmware:
+                        path: &switch-firmware tegraexplorer/Firmware/23.6.0/
+                        unpack: /sdcard/Android/data/dev.eden.eden_emulator/files/nand/system/Contents/registered/
+
+                    peanuts-firmware:
+                        path: *switch-firmware
+                        unpack: /sdcard/Switch/Firmware/
+
+                    ps3-firmware:
+                        files:
+                            # PS3 4.93
+                            /sdcard/Firmware/PS3UPDAT.PUP:
+                                url: http://deu01.ps3.update.playstation.net/update/ps3/image/eu/2026_0318_a2b60b6ac1d2e49e230144345616927c/PS3UPDAT.PUP
+                                sha256: 158471fd834f8ea8036136b6aab43cd86c7ba73d79ca30e0af3c0fe0001cf365
+
+                    vita-firmware:
+                        files:
+                            # Vita 3.74, then its font package
+                            /sdcard/Firmware/PSP2UPDAT.PUP:
+                                url: http://deu01.psp2.update.playstation.net/update/psp2/image/2022_0209/rel_f2c7b12fe85496ec88a0391b514d6e3b/PSP2UPDAT.PUP?dest=eu
+                                sha256: 6ef6dc8da6db026f28647713e473486d770087a605c52a8d751bfca7478386cf
+                            /sdcard/Firmware/PSP2UPDAT-fonts.PUP:
+                                url: http://deu01.psp2.update.playstation.net/update/psp2/image/2022_0209/sd_59dcf059d3328fb67be7e51f8aa33418/PSP2UPDAT.PUP?dest=eu
+                                sha256: c3c03fc7363dd573d90e5157629bf11551f434b283cc898d9ffc71dd716b791c
+
+                    bios_ps1:
+                        files:
+                            /sdcard/RetroArch/system/scph5500.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation/scph5500.bin }
+                            /sdcard/RetroArch/system/scph5501.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation/scph5501.bin }
+                            /sdcard/RetroArch/system/scph5502.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation/scph5502.bin }
+                            /sdcard/RetroArch/system/PSXONPSP660.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation/psxonpsp660.bin }
+                            /sdcard/RetroArch/system/ps1_rom.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation/ps1_rom.bin }
+                            /sdcard/RetroArch/system/openbios.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation/openbios.bin }
+
+                    bios_ps2:
+                        files:
+                            /sdcard/Android/data/com.armsx2/files/bios/ps2.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation 2/ps2-0230a-20080220.bin }
+                            /sdcard/Android/data/com.armsx2/files/bios/ps2-0230e-20080220.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation 2/ps2-0230e-20080220.bin }
+                            /sdcard/Android/data/com.armsx2/files/bios/ps2-0230j-20080220.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation 2/ps2-0230j-20080220.bin }
+                            /sdcard/Android/data/com.armsx2/files/bios/ps2-0230h-20080220.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sony/PlayStation 2/ps2-0230h-20080220.bin }
+
+                    bios_neogeo:
+                        files:
+                            /sdcard/RetroArch/system/neogeo.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/Arcade/.variants/neogeo.zip.9d7bbba3 }
+
+                    bios_neocd:
+                        files:
+                            /sdcard/RetroArch/system/neocd/neocd_z.rom:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/neocd_z.rom }
+                            /sdcard/RetroArch/system/neocd/neocd_f.rom:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/neocd_f.rom }
+                            /sdcard/RetroArch/system/neocd/neocd_t.rom:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/neocd_t.rom }
+                            /sdcard/RetroArch/system/neocd/neocd_sf.rom:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/neocd_sf.rom }
+                            /sdcard/RetroArch/system/neocd/neocd_st.rom:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/neocd_st.rom }
+                            /sdcard/RetroArch/system/neocd/neocd_sz.rom:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/neocd_sz.rom }
+                            /sdcard/RetroArch/system/neocd/front-sp1.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/front-sp1.bin }
+                            /sdcard/RetroArch/system/neocd/top-sp1.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/top-sp1.bin }
+                            /sdcard/RetroArch/system/neocd/neocd.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/neocd.bin }
+                            /sdcard/RetroArch/system/neocd/uni-bioscd.rom:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo/uni-bioscd33.rom }
+                            /sdcard/RetroArch/system/neocd/000-lo.lo:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/000-lo.lo }
+                            /sdcard/RetroArch/system/neocd/ng-lo.rom:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/SNK/Neo Geo CD/ng-lo.rom }
+
+                    bios_mastersystem:
+                        files:
+                            /sdcard/RetroArch/system/bios_E.sms:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Master System/SMS_us_1.3.sms }
+                            /sdcard/RetroArch/system/bios_U.sms:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Master System/SMS_us_1.3.sms }
+                            /sdcard/RetroArch/system/bios_J.sms:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Master System/MasterSystem/japanese-bios.sms }
+
+                    bios_gamegear:
+                        files:
+                            /sdcard/RetroArch/system/bios.gg:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Game Gear/GG_majesco.gg }
+
+                    bios_megadrive:
+                        files:
+                            /sdcard/RetroArch/system/bios_MD.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega Drive/GEN_boot.md }
+                            /sdcard/RetroArch/system/areplay.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega Drive/areplay.bin }
+                            /sdcard/RetroArch/system/ggenie.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega Drive/ggenie.bin }
+                            /sdcard/RetroArch/system/sk.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega Drive/sk.bin }
+                            /sdcard/RetroArch/system/sk2chip.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega Drive/sk2chip.bin }
+
+                    bios_megacd:
+                        files:
+                            /sdcard/RetroArch/system/bios_CD_E.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega CD/MCD_eu_100.bin }
+                            /sdcard/RetroArch/system/bios_CD_U.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega CD/bios_CD_U.bin }
+                            /sdcard/RetroArch/system/bios_CD_J.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega CD/MCD_jp_100p.bin }
+                            /sdcard/RetroArch/system/us_scd2_9306.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega CD/us_scd2_9306.bin }
+                            /sdcard/RetroArch/system/eu_mcd2_9306.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega CD/eu_mcd2_9306.bin }
+                            /sdcard/RetroArch/system/jp_mcd2_921222.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Mega CD/jp_mcd2_921222.bin }
+
+                    bios_saturn:
+                        files:
+                            /sdcard/RetroArch/system/sega_101.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Saturn/SAT_1.01-(J).bin }
+                            /sdcard/RetroArch/system/mpr-17933.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Saturn/SAT_1.00-(U+E).bin }
+                            /sdcard/RetroArch/system/mpr-18811-mx.ic1:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Saturn/SAT_KoF95.bin }
+                            /sdcard/RetroArch/system/mpr-19367-mx.ic1:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Saturn/SAT_Ultraman.bin }
+                            /sdcard/RetroArch/system/mpeg_card.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Saturn/mpeg_card.bin }
+
+                    bios_stv:
+                        files:
+                            /sdcard/RetroArch/system/stvbios.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/Arcade/stvbios.zip }
+
+                    bios_dreamcast:
+                        files:
+                            /sdcard/Android/data/com.flycast.emulator/files/data/dc_boot.bin:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Sega/Dreamcast/dc_bios.bin }
+
+                    bios_naomi:
+                        files:
+                            /sdcard/Android/data/com.flycast.emulator/files/data/naomi.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/Arcade/naomi.zip }
+                            /sdcard/Android/data/com.flycast.emulator/files/data/hod2bios.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/MAME/hod2bios.zip }
+                            /sdcard/Android/data/com.flycast.emulator/files/data/f355bios.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/Arcade/f355bios.zip }
+                            /sdcard/Android/data/com.flycast.emulator/files/data/f355dlx.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/Arcade/f355dlx.zip }
+                            /sdcard/Android/data/com.flycast.emulator/files/data/airlbios.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/Arcade/airlbios.zip }
+
+                    bios_naomi2:
+                        files:
+                            /sdcard/Android/data/com.flycast.emulator/files/data/naomi2.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/Arcade/naomi2.zip }
+
+                    bios_atomiswave:
+                        files:
+                            /sdcard/Android/data/com.flycast.emulator/files/data/awbios.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/Arcade/awbios.zip }
+
+                    bios_systemsp:
+                        files:
+                            /sdcard/Android/data/com.flycast.emulator/files/data/segasp.zip:
+                                # renovate: datasource=git-refs depName=Abdess/retrobios ref=main
+                                github_file: { repo: Abdess/retrobios, commit: f51802ab31570675f8a5fd1d846b79d869538075, path: bios/Arcade/Arcade/segasp.zip }
+
+# yaml-language-server-disable Property sops is not allowed.
+sops:
+    age:
+        - enc: |
+              -----BEGIN AGE ENCRYPTED FILE-----
+              YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IG1sa2VtNzY4eDI1NTE5IFJ2aWd2eVVs
+              K3BmNEZKWWR4YWtTTStjR3RIbXFoVEx4SnBoa2cwbGV1SDZxMDc2YkVFMGVjY1k3
+              d2QrZFIyYzRTbGFYU3kxUExRTFZ2NmdwclBCRk5vcmlhUWN1dm9lSjRmZWtGb0o1
+              b20wVGx3cmRTbkpNSWFxVjZRTGR3c0s1Yks5SjlJcWZpbmgvOWhTOEE3cVFPYTV2
+              UUkrSFhmTkNxcC8xdE1rb01BdCtaRE5SU0pqeDFOK3BUUHNHaFlobHRET3RQVUxl
+              eHQ2NlZzNFpPTkNqWWNoS2o0SGVESnJFN3lWZEdsRlhQbU11SXhmSXJnRjBqZVlm
+              MHRSMGt3SjFDWHlmRklwNWNkcUhmck9lZCtsaENGcmZpRStuVGxhYjZ4ZlAwb1Y1
+              VHV3WU5oOElUeDVCMjZFNUhlZjIwTUtkeGo0TWZpZSt1RE83LzRNSXlmMUI5ZjRs
+              a1o5UWhxN1d2U0d4MVBrRFlyUFlocUxhMmUxUEltckxJRXVaV3VCVWNsUGRMNlUx
+              OStYVDBzTHE0MkM0eWtyMCtTdyt6amZZdzNwVjZ0MGlwYWdsMlhRYkNYYmhzbDI4
+              VW02YTFZeC9HZXZITC9nWjBhd0lZamJDMElZTkRQampnUkp6TXRNOVFVR0dEMnpN
+              cGJrcHdLdEdiR21UWWh1ODNNU3pDWkVscWUvdFA4RXBKMXBkOEhPaGNJaWVlWUk5
+              R1FPemw1SkkyUWRERzVlUlRoRVFyZW1HeW84UnBDVkM4U1I3cWN5cGhwT1hqR2t4
+              OEZsV29TVHh4NDVsU1FxVnBYM0cwQXdQYkFQSTlaMzh4aU5Wb05Kd3RoK2FYUjZl
+              ZTFuTGlQQVMvYXJLVXQ2OHlsNlorcDdxaElEeWJ6cHZ1bEJpcG05ekdmOTU4eVpG
+              TWhnT284R01NdC9ZVjdMYU5KZ21FZjFjV1pIR2NIZk5NT1JqTTBvTVRSeFRRV3dJ
+              Q0lGUk50UWtDaDJCNDAwYURLVEVqWnNJZDFFUnlsanZkMVpPWVhWQXVSSlhJb0J5
+              K1pTZUdENXQyNzdhdzBNZFNBUzlsZWJhaHRITEdOL09RMGE1R3VCUy92L0c3NzJh
+              bTdCbkg0a2R6T3V0WnVkbGpXT0RYelBYS1pyK3V2UEZIbHMrYmZPN2VaVWR0ZUN3
+              blhsaS9jbTl3MGxUcXhvNm9aYjRlN1ZYRXZpZkhSaFM1cTNDWHcxWlZMY3ZhQWUv
+              cGEweVJNSlZGYkRDWnNkTmFjSlMxbzIzT0l3NWwxalByWkxtU0dHNVFXTldacTlG
+              NSsxc01tYmVnRllsZi8veVBhV1FBY29HYVdac1NwMUEvZlJMejdlcXRzeWVLV1NB
+              WS8zT1FQUURvU0lraHJWekR6cnRMNmdOSElwMU9uVjIvdjkxbWR1TnkvZmlMZWV0
+              M2R6Z1dzQkUvVkt6aDRkVDJlcTdzTXBwUVMvV3hGdWk2d0grdmREdmlZOTliYjBQ
+              anlTNm1KSDA0UUh1YkZVRzNGdFZUTmk3b0c0aDJtbEovdE12eTh6aS9jcUdKQndq
+              a3pSRXFWYzJYaGtQeTNEQ0s4MThPalIxMzZJa0JBR0dzc09UOEFyTGVrMkxlNzIz
+              N2dVVTk1alg0Zkp1RmxwRDU3cS84YlE4NnZsRnZpS0x0THBQd1BjZXRqbGx6alFx
+              ZDFaODFFVzloc1dYNDNTcVlTMlVPMlFQM3lBK1R5TFFiQ2szUnJIVnNSRW92ZjRv
+              ajJEaTVaNHhPajRsaHdkelV6WGs3cGhDdGpMVDJyZzJ1ZTJxOHlkODRNY2ZKQkdJ
+              cTd5SklmNFdtSWdPbks4c0QrODU1MFhvVGc1ai9GYVMvYTVQd25NQWxidGRlMEo2
+              dHQydmpTVHlPb2FLUFdLOWJjblJZdWxPSjhtLzFOU0ZoclBGMDIvM016eTFjQSsy
+              eEVjRzVZYWlWUHpPWForVmt4STJqQVg4anlsRktlWGRHMlN1aXpmRVd4cVpjQQp2
+              MUxHK25ESDFCOGhBL3pMaXg4L2JDMytpZllvTENQU1YxaEh4dWZIVmg0Ci0tLSBa
+              WmYzd1k5MVB6TklrL3J0NkViaGdncXgzQ0I1cFcrVVJRbk5McGJGT0hzCju1j0hF
+              r05MO/h5f/wAe5NS/2M8gn3f8CJvJZerrD3vRO3teX6Io6yfGTHlvCXegO6AoVvm
+              AGJ+ngRD2lcSm24=
+              -----END AGE ENCRYPTED FILE-----
+          recipient: age1pq1093f9shxe3rf4grx82gv33x9ggankswex2a6k9qn7xqf4yr3x52hzee9qugujmm9833pkuus9q9qg4x95nfdsk8gtq2w3aywkrrfzz04xmcp89wyu8qzulq4pfrey9n5hzn682c8gxeg9m9psazh49z3r2nxy5f06frngyf2hs4g3gvzspay0jf4agdwqjarz72f5mu642p0dd36772nhr98952mpsjsjnk4fxjh03r3kjvh87u9m7rx4h8vhn35zfm9fg2srnnxx2wqtyp4qpmuu9pefsz3qnqfjctf3p8qf0c8rwz57w644x35ydlj99mt80f5l2hrs4e0ldvmt7uzym9eyzp2xg5yl9dskedfdq9n86xu9rjm9zkjc3sj0eer823ehdfssxasz6zsa6tn2d6j0xer4fggzhjrsxl7j3499pj3u6nej8ctgksn5kwavtrgzma2smk6n2lv5jg0grr26lzhh8ttt4zxecd9csat77597uq7zau4yzrxwlx7f389tgn4aets7aa3pueng92v90uxqaz98u42gdrcplskfpp5q3efv4d3lwa240xgdx4xvaqfv7uf9g7ymk6ypdp9efwm2ay9823za9mqcjqc3026gseynxstz0798xsc74y44e3ch0yvw7ta9p8mdxa9aeqp7em83nfjnxl6w706aya8egfs4gsc4vlxxkms4jldse0yxpm5f0tuvnnxfjknh0jx8yyl3qsampju2kt4jqqze9vjktyh4296m22kfhr6q5x6gqx9mq4e7zcha2ygtnqmys0cg748ts6stxur06zgm2wuqf5ksfsksa4adamgn55k79ugfk4e26r06zusyrp84d3x5ssmvwxl4vdmgzrhzx59x2qm2l7u4dp4rjqvyfhacf2jxmy8mu5gekceqz3gc4anl8qdwm6r6383pkkqvhlp08yemlzwuderuxwxqekcgt4f6k3wtx6cmzd336e6rryx0pdzs4mvv9rc7p99zctnslpx3xz9xppmg4auyy44pst3grkvjz0fejwcz7c974c39wu8zclvgjmkmv4gsscc7nk80s03zk9tvy2824au7salypy5jskynf4zc6tc9vlwmc9j73z6ddlv906mdtjy3tphl9m0glu3s99seswas3642ye9hnpm75nxfenu9j3xx4d9039cjjn7n5q3wjktqnzrkvg9mg6g6gza093cxx7ss95eyyk8ev3e3jjeywzk7edkztmuwq623zpxa7syus4u6ykfxq5yv2lnej8m4tr03a7rj4pryffkhfyuyxks55awg67ptznqjcrc2klngw02nhrhqpg4hyscqwx0kvr0v3glmmq27c23s2h98sl8kuyjykwxhsfjkha6tapy3220898zasd33p9w8rskenx58te5jeez0xef8cdf8uenpjkx5nhskspzyvczn56sqezp759mr0myz2w6fqnhhckdwg452gg245dzq49w6gp4ydcgfrru9jvgnex402tjc0qjpnq5rdeekjhp83909nhnu3vdjf7v2dzjunc69x5tnge69pd7kzthheg23nj98d3lz2d32qwrnsdgajk8wrnjp6y6rfzrqpl4c5vpac66g6nu5elsgv5s737v2jexljzp568kxxz5znggtswy66tucfaksd7gwj3h4sp766vmdxvjlc6shtrxrwkm2yxr7x79mq3dssqe0yt65z3jcnhf3pc0zpwfe5ckckwzrh8swpgmcnpj8zumkgwy4p3hv9yvv0ag0903n2kruvg2m5j25tjly8wxxsazwy4f4qg8kvtccwmpchxfm9mlk4t2m67z598fen9v0hwnzyvqmjq3wqj0vd695fqy2fankq8vvpjrlql38gw2069kh78445jenh0mh9ehqq2gc8r2cs2xyrxngm4zdq98h4r5
+        - enc: |
+              -----BEGIN AGE ENCRYPTED FILE-----
+              YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IG1sa2VtNzY4eDI1NTE5IGFrWisyZ3FV
+              cGxXV0Z5VGkzWnlReHJiL2YyMUVFaTJrbmE0UVZBZENzaFBEUFhqUVFYbzQ2d28w
+              dmo5TFkwK0NzQWxuNWJUM3ZMZElnS0RldzVmbDRtQnJINnJoSWZkQnBmOE5BeWxi
+              Mkp1dTZKZm9xUFRBSmYxa3BNQmNaMnM1M1Mxa0lNc3NpYUYwTEtxa1dCMjJWK2tD
+              WGZ0NVh0aXlFMU5xS1F3dGI2b013WDBUVGQ3YWhvVXd0U2tmV2xIdENZN2NjUS9G
+              QnM5NEFBWHpSRy9wQXYxN3doMGZsNjF1MmYycW1XS1ltRk41WnM2YmNMZXgwNEE5
+              UmNkUzJnRkZpS2Z3UlhnOUxENGlaWkNLUXNLVGdpUkFRRXBkVGdhMnBZV1NmVC9Y
+              dllLc2tUZ0prK0ZXNjFGQzM2NG5SQ1FjNFlHZVdTQktJZ3NRMEIrdVMyT0RGNmNQ
+              V3VVZDBIYVNaY2dVWVRERm1DTXBsRzRGb0JLMzNlT0c2eVU0b3NRWW9uTFVwTnUr
+              SSthYkM1TVcrNkIzVmozTjRmNnBBY0hVYlgyY2dGMFRIM3dIbDVLVitSZ0FqRUtq
+              Z3A2cVJjWGVPU3JhZkhZWHZPblFZN01Jenl6d2RRUm5vNUFuSGcwTG52TTl4bnIy
+              c3NtMzJYUU1UMmp0Y0V0TVNZOEZYN3pQMDZnTk1qU01UMGx1TXV1L3pqbkxQbkhL
+              VTA5TWNrWkxvdGEwSjVPTFFJaUNueGU4NGZHajBMdW0zWktRK0hHSUx1V2JKRCtz
+              LzZaWnExcFhBLzNSclBZNkxKL0xhOUlvVGtlcDdSWU1WKytkbVZzZzVYUUtRZXhs
+              S3NkT2xoTDBpNFU0TW1PSjFzQy9NbGpZaUNVSGxXQkFBMC9rT0wrdUw1L2ppVWM5
+              QVpTaUVqS0FYa3Nqejk3bngvbS9ZaGwwYnFJN1VzQ0F6SWsxMllwcE53YWxISTZS
+              WCs4VHRtY1dJYVdYclg1ZGlhOWRwT2syR0VGR3ZMejVkYm5WZkp3RDdUV09xWUFr
+              a0dzMFVDTEh2bHZ3Q0VhOHhRK2ZSK1g0a2hCWExKSlpIVUZUWXBsVXlHeE9OVkhO
+              Wnp5WHd0Vi9xQ0tWVk1keERmcUw3SzBzemRIQUlFK1dEbkRwcU1QU3pWU2ZzMm5Q
+              dWRiakxpQWNhbCtxZjlIZU9LRzJTdmlnYWRyb0RpR0JudXVlUEpKd1g5bVg4dUZj
+              REtEU1VVTCtnOWhsNVI4ZE0yckQyRmEzcHYxMTExTmp6d0tyaUh3UFg2emJ5U0tL
+              Y2FJTlEwODh0MDRGRmo0MWJpQ2VGcjQwMWFPdlNyV0phbEk4c2FTc2lLRGJXWkVE
+              ZVQ5UERueEltcWxWeVM0VDUzVURNcmJ0ZXB2Q1cwTkJFaUpqQTRnNXhndm4vRTdl
+              MXB3Ry9aOFd6RTdSSmJVYmlDVm9QUkdaYjVIeTV1SldhNm1IS3dNaDE3a2w5ZG5K
+              NGdEaW9hWmJ1S2JRa3hBVUlGVWhudDcrSU1UVWlRMjVMbGprS1JyZTJVdi9CSXhr
+              OUtLNXBiaDlVYkZlWWdPc3pTbThUTmJtRjUwQm9OeDNkdjBhNlgybWJVTUFsQUFS
+              Yi9oVWlWUlBRSnN3a0ZxdVpSdFQwbDFFcUttSnJBcW5yV1ovaFlja1BUOXZCbGlL
+              QUNxM0NtVVExdjF1cGMvSUpHQnMwSGJHdlNrMmhEUDFla3N6ZjJKWDc3NzZCM3V0
+              ZE1OelAvWnBoOHN1MDFmcVhNam8vUG9OaVRIS3RlVEJ5ZmVha0cyYmZXQjhoc09r
+              SHNGSk02UGp6WHlLcHZqREFaRXExZDlBclpER1RPQkZZZ09KRnM5bDdHT0JoZVVq
+              MTFPTjAwZHhuNFozZWJvTE0weERPUlAzT2cyOUtmak84Y1kraERoMjdtQ0NkaWc3
+              WUsrT3hpL21XQy9GbndTOG4yMFB0elZXSXg2L1NJMXU4dERkYWlwRjNnVXNmZwpK
+              OVgvTEVPbi8rRWRtUFNSaXo1VG4rd29YSkFrRGIzVmw2WU43OENKUWFBCi0tLSAx
+              YWhCQUh2dmJ5RUNVSGRwWUxnL3dTRlFydGs5Q1RWU2RCaEFRRnIvQnBnCi3dtgMK
+              9VQimpz4VRykUSZwtP7vnYChtnqmOYYbX27OlXipBkjWpptuOy8Wlx+OwqxX6Frl
+              njQELdsr/Ln2PBI=
+              -----END AGE ENCRYPTED FILE-----
+          recipient: age1pq13lzsm4zew05628tvmfwcygak4h4thkh8ffaw5l24cyx96ry9p5az8mtv9z5z56j2cwgug9nvg9qxp9gjrgjadzus0dmxsqmyxmdte56m4c85ketwvkas6st4n42sthaz0vr23vewcgxlcfm2wtzee2j9rpnv54ktsp8xay42gpsje9xkkkhcg3fy3qztu8zyhwaja7g620xjp38ka228s7vjdxr6ve4j9pfm9g5mgxj40y9nl3tn48c8kqz3qgjadjw59k5x402g3ceqe04tz6aakklxq26fevr4387q53763r7nxx5sy8q3efuyfh7hvllzyvqgz5j83cdntkyrggwh8xfuy8p5gelz7dnkpfts7qvpfqfnrjjcqghx2gffxr6jpdgstvycdsl2sqn82uz8u4dsvgnyrny0zjhq7jgjw2925nahag29p73j5rjdzx74kc289nz2yv9ut7wrh98fv22tz5t28wrfwpfpv42hwsnc73wspdn3a8z8s0wf2wkk5usthqj4wx56cfr4n3t8985w8240e34czyx26gyzfgtyvvha5vwvpwn9uc6md2s9arvge29uyhzv8ylwhssya6jc6vr6ghe8fge0r2yuy8xqkf6x0semr49eq4w37myakwpjfp9qv00n2gxgkjp8ymz0qkmwecw9et86de7mx0l6792lxkxpfwc4y5g9x3dzk086wymlqefur6eejtcfp0739jrryyvqevqemmyhj2mcjqgg3qzt3yfkn7cmg255wwyy9wcs3spej2yqqyn5tt4pgc2qevr9rvu7p3cksgkymfuyx8hzekpupx3newqfu65w65gxlxn5vagtez0jctzml79vamtnsvjex3me5h92g5m265n4nlnheyccdu0xyd6wymrgsy6sqxafv39eyv0fj5xgywhmgqdgrwqr94gkzucw3ga0xzjud3fc2cu5nqer2f8l82ev6kkuqf5ecuv6c4njqu5akc36v6ph346mmw25pd8f5flxnj502p03aavy0q33cvc5zgg4s68v5658tqxwrss4uez43yhg4qrl4q22uena0hjhwzu5jrmzwmelv4k55p63smrmanwtzsunjmy5cvk7l5sxh0259uptykt5j736w7p6nee648p862ykc0jdpp62xpef7ydhx69tuw24jsg2dx4f0plnkveuny5en6vep0d8fgnay8yclvgjjk4vaafzt346qr36mfrajd98fgwvep2vq8yfzq3rnxnylj44gm35wxgfe2085me2sf4tpg4jmrc5fq2sta8rq5dc0qx9p6kp2u2swltf8yntpj56y9e67zztczy2hnzvnmpfy2vfhsdxed5j6d4u3t9mdhhe5leslw5lp2eq96urm6kqefvgzy530w22u2dv2cdx43z3zvlwt8lh253lqlz603mets4vn7u7pfyx53p5fprr696sk7ktsa83jlh92vryksq0595mcde4fx0rkpztc9v9859l563re6dudsfxrsre99exlgpm4p56uqmpwkemcyasrpxr2xakdud8t62ecqzpr2g03je77hql3pdyn7uspmklr98ugspm0f9pfsservksslx0hj8j3f330xgclxacylz3cdcwj954mg4yrkcj7cp5lqpx85fnxmd7pdaj25zcfr9f4m4ypa0400z7kkrg84gr9usr0s4nv7xzgm2t67tv8xwwm6yusmmcpzrjk072j9knn3c34h4myr3rjcjqxw46y43l359hzyaxuschc9yfkt5lkdfv8668zqv82eth3s5dvtm0qkx76tzglqztnxx34veaw6rtcp8260ndar7h3vjnx8jr6e0jghdqcnk9gf5x94q3vkgsgqcdc8csqdt8vr7s0aczstlcl7zqc977f5v5klxs44ycqsfwdq907rvmmt6u0c4q7q64
+    encrypted_regex: ^x-secrets$|/(prod|title)\.keys$|^/org\.es_de\.frontend\.apk$
+    lastmodified: "2027-01-01T20:40:21Z"
+    mac: ENC[AES256_GCM,data:JePGSyRE3WXQ8mGTd7xdtZFdGD6Qc+EI+BSXPCtFGjzqODnc/hMbDRMmk22KWpwVWNQTNROOzoRSwtpGThIyTh907g/LoaAi1Vp4H/j5+7GOwPBmQF1vA8fsToPa+NJet077Fhqn56mJLAfV5OoW4/Fs+CzJ8aZOJwDissJu1y0=,iv:pJGRh0DEnWlovao3koRqUJYxueFxFvy2ZZDq61/w5BU=,tag:HZJQmi3qCh8uKYT8ZigiDA==,type:str]
+    mac_only_encrypted: true
+    version: 3.13.3

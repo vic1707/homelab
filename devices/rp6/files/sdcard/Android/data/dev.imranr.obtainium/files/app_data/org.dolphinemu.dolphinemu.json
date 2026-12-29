@@ -1,0 +1,9 @@
+{
+	"id": "org.dolphinemu.dolphinemu",
+	"url": "https://dolphin-emu.org/update/latest/beta",
+	"author": "Dolphin Team",
+	"name": "Dolphin",
+	"overrideSource": "HTML",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"matchLinksOutsideATags\":true,\"customLinkFilterRegex\":\"\\\\.apk$\",\"versionExtractWholePage\":true,\"versionExtractionRegEx\":\"shortrev.+?\\\"(\\\\d.+?)\\\"\",\"matchGroupToUse\":\"$1\"}"
+}

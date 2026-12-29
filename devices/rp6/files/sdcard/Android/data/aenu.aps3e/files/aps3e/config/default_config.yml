@@ -1,0 +1,6 @@
+Core:
+  Use LLVM CPU: cortex-x1
+Video:
+  Vulkan:
+    Use Custom Driver: true
+    Custom Driver Library Path: /data/user/0/aenu.aps3e/aps3e/aps3e/driver/libvulkan_freedreno.so

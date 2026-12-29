@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="video_renderer">opengl</string>
+    <string name="video_internal_resolution">4</string>
+    <string name="soft_input_behaviour">always_invisible</string>
+    <boolean name="input_show_soft" value="false" />
+    <long name="last_version" value="40" />
+    <!-- Its own update check off: Obtainium updates it. -->
+    <boolean name="github_check_for_updates" value="false" />
+</map>

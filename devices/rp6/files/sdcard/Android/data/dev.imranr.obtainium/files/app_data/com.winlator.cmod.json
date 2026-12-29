@@ -1,0 +1,8 @@
+{
+	"id": "com.winlator.cmod",
+	"url": "https://github.com/coffincolors/winlator",
+	"author": "coffincolors",
+	"name": "Winlator Cmod",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"apkFilterRegEx\":\"^Winlator-Cmod-v[0-9.]+\\\\.apk$\"}"
+}

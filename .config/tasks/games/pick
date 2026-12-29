@@ -5,15 +5,21 @@
 """Picks files below a folder in fzf, as a tree, and prints their paths (relative to it).
 
     mise run games:pick BASE [EXT...]    EXT: the extensions to list (.gba ...), else $GAMES_EXT's
+    pick --list BASE [EXT...]            prints the files it would list, without fzf
 
 Tab selects (a folder: everything below it), right and left open and fold a folder, typing
 searches every file by its path, Enter prints the selection (the line under the cursor if none).
 Left out: dotfiles, and folders named as one of $GAMES_SKIP (default __SOURCES, ROM hacks'
-clean bases). $GAMES_FREE (bytes), if set, is shown against the selection's size.
+clean bases). $GAMES_ARCADE: top folders (:-separated) whose .zip files are listed too, arcade
+sets (elsewhere a .zip is a patch). A .cue's size counts the tracks it names. $GAMES_FREE
+(bytes), if set, is shown against the selection's size. $GAMES_HAVE, if set, is a file of paths
+(a line each, as --list prints them) left out of the list: the ones already on the target (or
+not for it), which the copying task (games:rp6-pick, games:wii-pick) finds from --list's.
 """
 
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -27,16 +33,26 @@ def human(size: int) -> str:
     return f"{size / 2**30:.1f} GiB" if size >= 2**30 else f"{-(-size // 2**20)} MiB"
 
 
-def scan(base: Path, extensions: set[str], skip: set[str]) -> dict[str, int]:
+def scan(base: Path, extensions: set[str], skip: set[str], arcade: set[str]) -> dict[str, int]:
     """The files to list: {relative path: size}."""
     files = {}
     for folder, dirs, names in os.walk(base):
         dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d.lower() not in skip)
+        top = Path(folder).relative_to(base).parts[:1]
+        ours = extensions | ({".zip"} if top and top[0] in arcade else set())
         for name in sorted(names):
-            if not name.startswith(".") and PurePosixPath(name).suffix.lower() in extensions:
+            if not name.startswith(".") and PurePosixPath(name).suffix.lower() in ours:
                 path = Path(folder, name)
-                files[str(path.relative_to(base))] = path.stat().st_size
+                files[str(path.relative_to(base))] = path.stat().st_size + sum(t.stat().st_size for t in tracks(path))
     return files
+
+
+def tracks(path: Path) -> list[Path]:
+    """The files a .cue sheet names (FILE "..." lines), beside it: they go with it. None for the rest."""
+    if path.suffix.lower() != ".cue":
+        return []
+    names = re.findall(r'^\s*FILE\s+"([^"]+)"', path.read_text(errors="replace"), re.M)
+    return [path.with_name(n) for n in names if path.with_name(n).is_file()]
 
 
 def below(state: dict, node: str) -> list[str]:
@@ -75,8 +91,9 @@ def header(state: dict) -> str:
     total = sum(state["files"][f] for f in state["sel"])
     free = os.environ.get("GAMES_FREE")
     room = f", {human(int(free))} free{'   TOO MUCH' if total > int(free) else ''}" if free else ""
+    have = f"   ({state['have']} not listed: already there, or not for this target)" if state.get("have") else ""
     return (f"Tab: select   →/←: open/fold   type: search   Enter: done   Esc: cancel\n"
-            f"{len(state['sel'])} selected, {human(total)}{room}")
+            f"{len(state['sel'])} selected, {human(total)}{room}{have}")
 
 
 def act(command: str, path: Path, node: str) -> None:
@@ -97,6 +114,20 @@ def act(command: str, path: Path, node: str) -> None:
     path.write_text(json.dumps(state))
 
 
+def listed(args: list[str]) -> dict[str, int]:
+    """The files to list from the command line (BASE [EXT...]) and the environment."""
+    assert args, __doc__
+    base = Path(args[0])
+    assert base.is_dir(), f"not found: {base}"
+    extensions = {e.lower() for e in args[1:] or os.environ.get("GAMES_EXT", "").split()}
+    assert extensions, "no extensions: give some, or set GAMES_EXT"
+    skip = {s.lower() for s in os.environ.get("GAMES_SKIP", "__SOURCES").split()}
+    arcade = set(filter(None, os.environ.get("GAMES_ARCADE", "").split(":")))
+    files = scan(base, extensions, skip, arcade)
+    assert files, f"no {' '.join(sorted(extensions))} file below {base}"
+    return files
+
+
 def main() -> None:
     match sys.argv[1:2]:
         case ["--render"]:
@@ -108,23 +139,24 @@ def main() -> None:
         case ["--act"]:
             act(sys.argv[2], Path(sys.argv[3]), sys.argv[4])
             return
+        case ["--list"]:
+            print("\n".join(listed(sys.argv[2:])))
+            return
 
-    assert len(sys.argv) >= 2, __doc__
-    base = Path(sys.argv[1])
-    assert base.is_dir(), f"not found: {base}"
-    extensions = {e.lower() for e in sys.argv[2:] or os.environ.get("GAMES_EXT", "").split()}
-    assert extensions, "no extensions: give some, or set GAMES_EXT"
-    skip = {s.lower() for s in os.environ.get("GAMES_SKIP", "__SOURCES").split()}
-    files = scan(base, extensions, skip)
-    assert files, f"no {' '.join(sorted(extensions))} file below {base}"
+    files = listed(sys.argv[1:])
+    have = set(Path(os.environ["GAMES_HAVE"]).read_text().splitlines()) if os.environ.get("GAMES_HAVE") else set()
+    hidden = len(files.keys() & have)
+    files = {f: size for f, size in files.items() if f not in have}
+    assert files, "everything listed is already there"
 
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump({"files": files, "open": [], "sel": []}, f)
+        json.dump({"files": files, "open": [], "sel": [], "have": hidden}, f)
     state = shlex.quote(f.name)
-    redraw = f"reload-sync({SELF} --render {state} {{q}})+transform-header({SELF} --header {state})"
+    # The header follows each reload (`load`): chained after reload-sync, fzf drops it.
+    redraw = f"reload-sync({SELF} --render {state} {{q}})"
     command = [
         "fzf", "--layout=reverse", "--delimiter=\t", "--with-nth=2", "--id-nth=1", "--track",
-        f"--bind=start:transform-header({SELF} --header {state})",
+        f"--bind=start,load:transform-header({SELF} --header {state})",
         f"--bind=change:reload({SELF} --render {state} {{q}})",
         f"--bind=tab:execute-silent({SELF} --act toggle {state} {{1}})+down+{redraw}",
         f"--bind=right:execute-silent({SELF} --act open {state} {{1}})+{redraw}",

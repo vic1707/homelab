@@ -1,0 +1,8 @@
+{
+	"id": "com.mkxpz.uranium",
+	"url": "https://codeberg.org/warmwinter/mkxp-z",
+	"author": "warmwinter",
+	"name": "Pokémon Uranium (mkxp-z)",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"filterReleaseTitlesByRegEx\":\"^uranium-android@\",\"fallbackToOlderReleases\":true,\"apkFilterRegEx\":\"^uranium\\\\.apk$\"}"
+}

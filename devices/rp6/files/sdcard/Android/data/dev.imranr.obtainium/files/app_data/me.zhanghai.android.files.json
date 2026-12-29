@@ -1,0 +1,8 @@
+{
+	"id": "me.zhanghai.android.files",
+	"url": "https://github.com/zhanghai/MaterialFiles",
+	"author": "zhanghai",
+	"name": "Material Files",
+	"preferredApkIndex": 0,
+	"additionalSettings": "{\"apkFilterRegEx\":\"-universal\\\\.apk$\"}"
+}

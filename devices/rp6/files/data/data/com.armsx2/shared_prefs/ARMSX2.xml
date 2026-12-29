@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="setupComplete" value="true" />
+    <string name="bios">/storage/emulated/0/Android/data/com.armsx2/files/bios/ps2.bin</string>
+    <string name="config.global">{"renderer":"vulkan","customDriverId":"turnip","upscaleFloat":2.0}</string>
+    <!-- Touch controls off (0; 11 is auto, the default). -->
+    <int name="touch.visibilityMode" value="0" />
+    <int name="pad.fastforward.keycode" value="101" />
+    <!-- Its in-game menu (Menu / Pause): the pad's left extra button (BUTTON_C). -->
+    <int name="pad.menu.keycode" value="98" />
+</map>

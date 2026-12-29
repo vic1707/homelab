@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="setup_done" value="true" />
+    <string name="firmware_dir">/storage/emulated/0/Switch/Firmware</string>
+    <string name="game_dir">/storage/EB7B-702B/ROMs/switch</string>
+    <!-- Settings › Controls › Quick menu button: the pad's left extra button (BUTTON_C). -->
+    <int name="quick_key" value="98" />
+</map>
