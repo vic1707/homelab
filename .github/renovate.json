@@ -3,6 +3,10 @@
 	"extends": ["config:recommended"],
 	"timezone": "Europe/Paris",
 	"reviewers": ["vic1707"],
+	"description": "Updates come in batches: weekly by default, monthly for devices and majors (packageRules), never automerged",
+	"schedule": ["* * * * 1"],
+	"updateNotScheduled": false,
+	"lockFileMaintenance": { "enabled": true, "schedule": ["* * 1 * *"] },
 	"customManagers": [
 		{
 			"customType": "regex",
@@ -178,6 +182,27 @@
 			"prBodyNotes": [
 				"Super Smash REX's Wii build is on MediaFire: open https://www.rexbuild.site/downloads in a browser, follow the Wii link to its direct download (the `downloadNNNN.mediafire.com` URL, whose key expires), and update the recipe's REX `url` and `sha256`."
 			]
+		},
+		{
+			"description": "Devices (firmware, APKs, recipes): applied by hand, so monthly",
+			"matchFileNames": ["devices/**"],
+			"schedule": ["* * 1 * *"]
+		},
+		{
+			"description": "Majors: monthly, their changelogs to read",
+			"matchUpdateTypes": ["major"],
+			"schedule": ["* * 1 * *"]
+		},
+		{
+			"description": "Hydra's BIOS and BMC: quarterly, a flash being a risk",
+			"matchDatasources": ["custom.supermicro-bios", "custom.supermicro-bmc"],
+			"schedule": ["* * 1 */3 *"]
+		},
+		{
+			"description": "Tools and actions: once a few days old (a release pulled soon after publishing never comes)",
+			"matchManagers": ["github-actions", "mise", "pip_requirements", "pep621"],
+			"minimumReleaseAge": "3 days",
+			"minimumReleaseAgeBehaviour": "timestamp-optional"
 		}
 	]
 }
