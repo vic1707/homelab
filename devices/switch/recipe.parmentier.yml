@@ -294,7 +294,7 @@ targets:
 
             ultrahand:
                 # renovate: datasource=github-releases depName=ppkantorski/Ultrahand-Overlay
-                github: { repo: ppkantorski/Ultrahand-Overlay, tag: v2.6.5, asset: sdout.zip }
+                github: { repo: ppkantorski/Ultrahand-Overlay, tag: v2.7.2, asset: sdout.zip }
                 unpack: /
 
             fps-locker:
@@ -308,7 +308,7 @@ targets:
                 # - Tears of the Kingdom (0100F2C0115B6000)
                 # - Xenoblade Chronicles: Definitive Edition (0100FF500E34A000)
                 # renovate: datasource=git-refs depName=masagrator/FPSLocker-Warehouse ref=v4
-                github_tree: { repo: masagrator/FPSLocker-Warehouse, commit: e49fc956f109227ba470fe3e89a65b0852e9458d, path: "**/{01007EF00011E000,0100F2C0115B6000,0100FF500E34A000}/**" }
+                github_tree: { repo: masagrator/FPSLocker-Warehouse, commit: 9bf18a77e4ca9a29a08deadb109a61f22c8281bb, path: "**/{01007EF00011E000,0100F2C0115B6000,0100FF500E34A000}/**" }
                 unpack: /
 
             reversenx-rt:
@@ -328,7 +328,7 @@ targets:
 
             sphaira:
                 # renovate: datasource=github-releases depName=NaGaa95/sphaira
-                github: { repo: NaGaa95/sphaira, tag: 1.1.6, asset: sphaira.zip }
+                github: { repo: NaGaa95/sphaira, tag: 1.1.8, asset: sphaira.zip }
                 unpack: /
                 # sphaira replaces hbmenu: hbl launches /hbmenu.nro. Atmosphère's post has moved the stock one.
                 post: tree:copy("/switch/sphaira/sphaira.nro", "/hbmenu.nro")
@@ -410,7 +410,7 @@ targets:
                     smo-randomizer:
                         # The file https://smorando.bond/ links to. Checked against the commit's git hash: no sha256 needed.
                         # renovate: datasource=git-refs depName=DaDev123/Rando-Releases ref=main
-                        github_file: { repo: DaDev123/Rando-Releases, commit: 82de442664409da85af49b3959a61cd5a23ad6dc, path: downloads/SMO-Randomizer-Switch.zip }
+                        github_file: { repo: DaDev123/Rando-Releases, commit: 184a51f4c16964c558bd7e971eee97e933a6a391, path: downloads/SMO-Randomizer-Switch.zip }
                         # The zip wraps everything in SMO-Randomizer-Switch/.
                         folder: { from: "*/atmosphere/contents/0100000000010000", to: /atmosphere/contents/0100000000010000/ }
 
