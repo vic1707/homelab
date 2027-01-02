@@ -31,8 +31,6 @@ targets:
             # # The console's
             - /Nintendo
             - /emuMMC
-            # # Mod files
-            - /SMO-Randomizer
 
         packages:
             ##########
@@ -379,7 +377,8 @@ targets:
                         x-version: 1.1.1
                         # Google Drive refuses popular files for a day once downloaded too often: parmentier then says so. Set
                         # PARMENTIER_CACHE so a file, once downloaded, is never downloaded again.
-                        google_drive: 1ZI7vtjWWDpxB83WZhK5gbdr1kciom_ZS # CTGPDX v1.1.1.zip, 4.1 GB
+                        # google_drive: 1ZI7vtjWWDpxB83WZhK5gbdr1kciom_ZS # CTGPDX v1.1.1.zip, 4.1 GB
+                        path: mods/ctgp-dx.zip
                         sha256: afa383df7a616ecb10f3ffdb1bdb3a306d2b17c0cd3a5d746c1f3eb125209841
                         unpack: /
                         check: if not tree:exists("/atmosphere/contents/0100152000022000") then error("CTGP-DX placed nothing for Mario Kart 8 Deluxe (0100152000022000)", 0) end
